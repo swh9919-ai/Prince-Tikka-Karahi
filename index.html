@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Tikka Karahi | Online Food Delivery</title>
+<meta name="description" content="Prince Tikka Karahi, Kotla Arab Ali Khan. Delicious Karahi, Tikka, BBQ and food delivery. Order on WhatsApp.">
+
+<style>
+:root {
+  --blue: #071f50;
+  --blue2: #103b83;
+  --red: #d92332;
+  --white: #ffffff;
+  --light: #f4f6fb;
+  --dark: #172033;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+}
+.top-verse {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  padding: 17px 12px;
+}
+.arabic {
+  font-size: 25px;
+  line-height: 1.9;
+  direction: rtl;
+}
+.translation {
+  font-size: 14px;
+  margin-top: 5px;
+}
+header {
+  background: white;
+  padding: 14px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 12px #00000012;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--blue);
+}
+.logo span { color: var(--red); }
+nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+nav a {
+  text-decoration: none;
+  color: var(--blue);
+  font-weight: bold;
+  font-size: 14px;
+}
+.cart-button {
+  background: var(--red);
+  color: white;
+  border: 0;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.hero {
+  min-height: 440px;
+  padding: 75px 7%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(115deg, #061a42ee, #0b3675dd);
+  color: white;
+}
+.hero-content { max-width: 650px; }
+.tag {
+  display: inline-block;
+  background: var(--red);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.hero h1 {
+  font-size: clamp(35px, 6vw, 58px);
+  margin: 20px 0;
+  line-height: 1.15;
+}
+.hero h1 span { color: #ff5965; }
+.hero p {
+  line-height: 1.8;
+  font-size: 17px;
+  color: #e2eaff;
+}
+.main-button {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 14px 23px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 24px;
+}
+section { padding: 60px 7%; }
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.section-heading h2 {
+  color: var(--blue);
+  font-size: 30px;
+}
+.section-heading p {
+  color: #687386;
+  margin-top: 9px;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.category {
+  background: white;
+  padding: 25px 12px;
+  text-align: center;
+  border-radius: 13px;
+  box-shadow: 0 3px 15px #0000000b;
+  border-bottom: 4px solid var(--red);
+}
+.category .emoji { font-size: 35px; }
+.category h3 {
+  color: var(--blue);
+  margin-top: 12px;
+}
+.menu-area { background: white; }
+.empty-menu {
+  text-align: center;
+  background: var(--light);
+  padding: 35px 20px;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+.empty-menu h3 { color: var(--blue); }
+.deal-card {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  border-radius: 14px;
+  padding: 30px;
+  text-align: center;
+  border: 1px dashed var(--red);
+}
+.deal-card h3 { color: var(--red); margin-bottom: 10px; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.info-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+}
+.info-card h3 {
+  color: var(--blue);
+  margin: 12px 0;
+}
+.info-card p { line-height: 1.7; color: #596477; }
+.order-section {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+}
+.order-section h2 { font-size: 30px; }
+.order-section p {
+  margin-top: 12px;
+  line-height: 1.8;
+  color: #e0e8f8;
+}
+.order-section .main-button { margin: 20px 6px 0; }
+footer {
+  background: #06152f;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  line-height: 1.9;
+}
+footer span { color: #ff5965; }
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: #20b85a;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 15px #0003;
+  z-index: 20;
+}
+@media(max-width:750px) {
+  header { flex-wrap: wrap; }
+  nav { order: 3; width: 100%; justify-content: center; gap: 15px; }
+  nav a { font-size: 12px; }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .info-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 390px; padding: 55px 7%; }
+  section { padding: 45px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-verse">
+  <div class="arabic">فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ</div>
+  <div class="translation">پس تم اپنے رب کی کون کون سی نعمتوں کو جھٹلاؤ گے؟</div>
+</div>
+
+<header>
+  <div class="logo">PRINCE <span>TIKKA KARAHI</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#menu">Menu</a>
+    <a href="#deals">Deals</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-button" onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">WELCOME TO PRINCE TIKKA KARAHI</span>
+    <h1>Delicious Taste.<br><span>Royal Experience.</span></h1>
+    <p>
+      Mazaydaar Karahi, Tikka aur BBQ ka lajawab zaiqa.
+      Apna pasandeeda khana order karein aur ghar par enjoy karein.
+    </p>
+    <a class="main-button" href="#menu">Explore Our Menu</a>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="section-heading">
+    <h2>Our Categories</h2>
+    <p>Apni pasand ka zaiqa select karein</p>
+  </div>
+  <div class="categories">
+    <div class="category">
+      <div class="emoji">🍲</div>
+      <h3>Karahi</h3>
+    </div>
+    <div class="category">
+      <div class="emoji">🍗</div>
+      <h3>Tikka & BBQ</h3>
+    </div>
+    <div class="category">
+      <div class="emoji">🍟</div>
+      <h3>Fast Food</h3>
+    </div>
+    <div class="category">
+      <div class="emoji">🥤</div>
+      <h3>Drinks & More</h3>
+    </div>
+  </div>
+</section>
+
+<section class="menu-area" id="menu">
+  <div class="section-heading">
+    <h2>Our Food Menu</h2>
+    <p>Fresh food, delicious taste</p>
+  </div>
+  <div class="empty-menu">
+    <h3>🍽️ Food Menu Coming Soon</h3>
+    <p>
+      Hamara complete food menu jald yahan available hoga.
+      Restaurant ka menu Admin Portal se manage kiya jayega.
+    </p>
+  </div>
+</section>
+
+<section id="deals">
+  <div class="section-heading">
+    <h2>Special Deals</h2>
+    <p>Family aur friends ke liye special combinations</p>
+  </div>
+  <div class="deal-card">
+    <h3>🎉 Special Deals Coming Soon</h3>
+    <p>
+      Hamari special family deals aur combo offers jald yahan
+      show honge. Deals mein multiple food items shamil ho sakte hain.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-heading">
+    <h2>Restaurant Information</h2>
+    <p>Hum se rabta karein ya restaurant visit karein</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="emoji">📍</div>
+      <h3>Our Location</h3>
+      <p>Shareef Plaza, Opposite Kotla Larri Adda,<br>Kotla Arab Ali Khan, District Gujrat, Pakistan</p>
+    </div>
+    <div class="info-card">
+      <div class="emoji">📞</div>
+      <h3>Call / WhatsApp</h3>
+      <p>0300 8186890</p>
+    </div>
+    <div class="info-card">
+      <div class="emoji">🕒</div>
+      <h3>Opening Hours</h3>
+      <p>Open 24 Hours</p>
+    </div>
+  </div>
+</section>
+
+<section class="order-section">
+  <h2>Hungry? Let's Order!</h2>
+  <p>Apna order WhatsApp par bhejne ke liye hum se rabta karein.</p>
+  <a class="main-button" href="https://wa.me/923008186890" target="_blank">Order on WhatsApp</a>
+  <a class="main-button" href="tel:03008186890">Call Restaurant</a>
+</section>
+</main>
+
+<footer>
+  <h2>PRINCE <span>TIKKA KARAHI</span></h2>
+  <p>Delicious Food | Royal Taste</p>
+  <p>Kotla Arab Ali Khan, District Gujrat, Pakistan</p>
+  <p>Phone: 0300 8186890</p>
+  <p>© 2026 Prince Tikka Karahi. All Rights Reserved.</p>
+</footer>
+
+<a class="floating-whatsapp" href="https://wa.me/923008186890" target="_blank">
+  WhatsApp
+</a>
+
+<script>
+let cart = [];
+
+function showCart() {
+  if (cart.length === 0) {
+    alert("Aapka cart abhi empty hai. Food menu jald available hoga.");
+    return;
+  }
+
+  alert("Cart mein " + cart.length + " items hain.");
+}
+</script>
+
+</body>
+</html>
