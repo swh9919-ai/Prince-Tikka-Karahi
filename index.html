@@ -4,506 +4,912 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prince Tikka Karahi | Online Food Delivery</title>
-<meta name="description" content="Prince Tikka Karahi, Kotla Arab Ali Khan. Delicious Karahi, Tikka, BBQ and food delivery. Order online or on WhatsApp.">
+<meta name="description" content="Order delicious food online from Prince Tikka Karahi, Kotla Arab Ali Khan, Gujrat.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--blue:#071f50;--blue2:#103b83;--red:#d92332;--white:#fff;--light:#f4f6fb;--dark:#172033;--muted:#687386}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:var(--light);color:var(--dark)}
-button,input,textarea,select{font:inherit}
-.top-verse{background:var(--blue);color:#fff;text-align:center;padding:15px 12px}
-.arabic{font-size:25px;line-height:1.9;direction:rtl}
-.translation{font-size:14px;margin-top:5px}
-header{background:#fff;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 2px 12px #00000012;position:sticky;top:0;z-index:10}
-.logo{font-size:21px;font-weight:900;color:var(--blue)}
-.logo span,footer span{color:var(--red)}
-nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--blue);font-weight:bold;font-size:14px}
-.cart-button,.primary-btn{background:var(--red);color:#fff;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{min-height:420px;padding:70px 7%;display:flex;align-items:center;background:linear-gradient(115deg,#061a42ee,#0b3675dd);color:#fff}
-.hero-content{max-width:650px}
-.tag{display:inline-block;background:var(--red);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:bold}
-.hero h1{font-size:clamp(35px,6vw,58px);margin:20px 0;line-height:1.15}
-.hero h1 span{color:#ff5965}
-.hero p{line-height:1.8;font-size:17px;color:#e2eaff}
-.main-button{display:inline-block;background:var(--red);color:#fff;padding:14px 23px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:24px}
-section{padding:55px 7%}
-.section-heading{text-align:center;margin-bottom:28px}
-.section-heading h2{color:var(--blue);font-size:30px}
-.section-heading p{color:var(--muted);margin-top:9px}
-.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.category{background:#fff;padding:22px 12px;text-align:center;border:2px solid transparent;border-radius:13px;box-shadow:0 3px 15px #0000000b;border-bottom:4px solid var(--red);cursor:pointer;transition:.18s;min-width:0}
-.category:hover,.category.active{border-color:var(--blue2);transform:translateY(-2px);background:#fafdff}
-.category .emoji{font-size:34px}
-.category h3{color:var(--blue);margin-top:10px;font-size:16px}
-.category-message{grid-column:1/-1;text-align:center;color:var(--blue);background:#fff;padding:22px;border-radius:12px}
-.menu-area{background:#fff}
-.menu-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.menu-toolbar h3{color:var(--blue)}
-.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.product-card,.deal-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 16px #00000010;border:1px solid #e9edf5}
-.product-card img,.deal-card img{width:100%;height:185px;object-fit:cover;background:#e9edf5;display:block}
-.product-body{padding:16px}
-.product-body h3{color:var(--blue);font-size:18px;margin-bottom:7px}
-.product-body p{color:#647084;line-height:1.55;font-size:14px;min-height:42px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
-.price{font-weight:900;color:var(--red);font-size:18px}
-.add-btn{border:0;background:var(--blue);color:#fff;padding:10px 13px;border-radius:7px;font-weight:bold;cursor:pointer}
-.add-btn:disabled{background:#9aa3b2;cursor:not-allowed}
-.stock-note{font-size:12px;color:#647084;margin-top:8px}
-.empty-menu,.empty-state{grid-column:1/-1;text-align:center;background:var(--light);padding:30px 18px;border-radius:12px;line-height:1.8}
-.empty-menu h3,.empty-state h3{color:var(--blue);margin-bottom:7px}
-.deals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.deal-card{padding-bottom:16px}
-.deal-card .product-body{padding:16px}
-.deal-items{font-size:13px;color:#647084;line-height:1.6;margin-top:8px}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.info-card{background:#fff;padding:24px;border-radius:12px;text-align:center}
-.info-card h3{color:var(--blue);margin:12px 0}
-.info-card p{line-height:1.7;color:#596477}
-.order-section{background:var(--blue);color:#fff;text-align:center}
-.order-section h2{font-size:30px}
-.order-section p{margin-top:12px;line-height:1.8;color:#e0e8f8}
-.order-section .main-button{margin:20px 6px 0}
-footer{background:#06152f;color:#fff;text-align:center;padding:28px 15px;line-height:1.9}
-.floating-whatsapp{position:fixed;right:18px;bottom:18px;background:#20b85a;color:#fff;padding:14px 18px;border-radius:40px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px #0003;z-index:20}
-.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal-backdrop.open{display:flex}
-.modal{background:#fff;width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.modal-head h2{color:var(--blue)}
-.close-btn{border:0;background:#edf0f6;border-radius:8px;padding:8px 12px;cursor:pointer}
-.cart-line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #e8ebf2}
-.cart-line strong{color:var(--blue)}
-.qty-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
-.qty-controls button{border:0;background:#e9edf5;border-radius:6px;padding:5px 10px;cursor:pointer}
-.remove-btn{color:var(--red);background:none!important}
-.total-line{display:flex;justify-content:space-between;padding:8px 0}
-.grand-total{font-size:20px;font-weight:900;color:var(--red);border-top:1px solid #ddd;margin-top:8px;padding-top:12px}
-.checkout-form{display:grid;gap:12px;margin-top:18px}
-.checkout-form label{font-size:14px;font-weight:bold;color:var(--blue)}
-.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:8px;margin-top:6px;background:#fff}
-.checkout-form textarea{min-height:75px;resize:vertical}
-.form-help{font-size:12px;color:#687386;line-height:1.5}
-.success-panel{
-  background:#f0fff4;
-  border:1px solid #86d9a0;
-  border-radius:12px;
-  padding:25px 18px;
+:root {
+  --blue:#082b59;
+  --blue2:#104b91;
+  --red:#e32636;
+  --bg:#f4f6fa;
+  --white:#fff;
+  --text:#182235;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text)
+}
+header{
+  background:linear-gradient(120deg,var(--blue),var(--blue2));
+  color:white;
+  padding:18px 15px;
+  text-align:center
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.verse{font-size:19px;margin:8px 0;color:#ffe7a3}
+header p{margin:6px 0}
+nav{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:14px
+}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{
+  padding:35px 16px;
   text-align:center;
-  line-height:1.8;
-  color:#174b2b;
+  background:linear-gradient(120deg,#fff,#e8eff9)
 }
-.success-panel h2{
-  color:#16803d;
-  margin:12px 0;
+.hero h1{color:var(--blue);font-size:30px;margin:0 0 10px}
+.hero p{line-height:1.6}
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
+  cursor:pointer
 }
-.success-icon{
-  font-size:55px;
+.btn.blue{background:var(--blue)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.container{max-width:1100px;margin:auto;padding:18px 13px}
+.section-title{text-align:center;color:var(--blue);margin:12px 0 18px}
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:5px 2px 14px
 }
-.success-panel button{
-  margin-top:18px;
+.category-btn{
+  white-space:nowrap;
+  border:1px solid var(--blue);
+  border-radius:25px;
+  background:white;
+  color:var(--blue);
+  padding:10px 15px;
+  font-weight:bold;
+  cursor:pointer
 }
-  .notice{padding:12px;border-radius:8px;background:#fff5e5;color:#704900;font-size:13px;line-height:1.5}
-.hidden{display:none!important}
-@media(max-width:850px){.menu-grid,.deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:12px}nav a{font-size:12px}.hero{min-height:370px;padding:50px 7%}section{padding:42px 6%}.menu-grid,.deals-grid,.info-grid{grid-template-columns:1fr}.product-card img,.deal-card img{height:200px}.arabic{font-size:21px}}
-@media(max-width:380px){.logo{font-size:17px}.cart-button{padding:9px 11px}}
+.category-btn.active{background:var(--red);border-color:var(--red);color:white}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:13px
+}
+.card{
+  background:white;
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 3px 12px #00000012;
+  display:flex;
+  flex-direction:column
+}
+.card img{
+  width:100%;
+  height:135px;
+  object-fit:cover;
+  background:#e8edf4
+}
+.card-content{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  flex:1
+}
+.card h3{font-size:16px;margin:0 0 7px;color:var(--blue)}
+.card p{font-size:13px;color:#657084;margin:0 0 8px;line-height:1.4}
+.price{font-weight:bold;color:var(--red);margin:4px 0 10px}
+.card select{
+  width:100%;
+  padding:9px;
+  border:1px solid #ccd4df;
+  border-radius:7px;
+  margin:0 0 9px;
+  background:white
+}
+.card .btn{width:100%;margin-top:auto;padding:10px}
+.panel{
+  background:white;
+  border-radius:13px;
+  padding:17px;
+  margin:16px 0;
+  box-shadow:0 3px 12px #00000010
+}
+.cart-line{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  border-bottom:1px solid #eee;
+  padding:12px 0
+}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  border-radius:6px;
+  width:28px;
+  height:28px;
+  font-size:18px
+}
+.total-row{display:flex;justify-content:space-between;margin:9px 0}
+.field{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccd4df;
+  border-radius:8px;
+  margin:6px 0 12px;
+  font:inherit
+}
+label{font-weight:bold;font-size:14px}
+.payment-option{
+  display:block;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  margin:8px 0
+}
+#toast{
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translate(-50%,-130px);
+  background:#153d28;
+  color:white;
+  padding:14px 20px;
+  border-radius:12px;
+  box-shadow:0 5px 20px #0003;
+  z-index:9999;
+  text-align:center;
+  width:min(90%,360px);
+  transition:transform .3s ease
+}
+#toast.show{transform:translate(-50%,0)}
+#toast strong{display:block;font-size:16px;margin-bottom:4px}
+#toast span{font-size:13px}
+#message{display:none;padding:13px;border-radius:8px;margin:12px 0}
+.success{display:block!important;background:#e2f7e9;color:#176333}
+.error{display:block!important;background:#ffe5e5;color:#a31313}
+.empty{text-align:center;color:#697386;padding:25px}
+footer{
+  background:var(--blue);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:35px
+}
+footer a{color:white}
+@media(min-width:700px){
+  .hero h1{font-size:40px}
+  .card img{height:175px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+}
 </style>
 </head>
+
 <body>
-<div class="top-verse">
-  <div class="arabic">فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ</div>
-  <div class="translation">پس تم اپنے رب کی کون کون سی نعمتوں کو جھٹلاؤ گے؟</div>
+
+<div id="toast" role="status" aria-live="polite">
+  <strong>Added to Cart!</strong>
+  <span>Your item has been added to your cart successfully.</span>
 </div>
 
 <header>
-  <div class="logo">PRINCE <span>TIKKA KARAHI</span></div>
+  <div class="verse">فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ</div>
+  <div class="logo">PRINCE TIKKA KARAHI</div>
+  <p>Delicious Food • Fresh Taste • Best Quality</p>
   <nav>
-    <a href="#home">Home</a><a href="#categories">Categories</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#deals">Deals</a>
+    <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <button class="cart-button" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
 
-<main>
 <section class="hero" id="home">
-  <div class="hero-content">
-    <span class="tag">WELCOME TO PRINCE TIKKA KARAHI</span>
-    <h1>Delicious Taste.<br><span>Royal Experience.</span></h1>
-    <p>Mazaydaar Karahi, Tikka aur BBQ ka lajawab zaiqa. Apna pasandeeda khana order karein aur ghar par enjoy karein.</p>
-    <a class="main-button" href="#menu">Explore Our Menu</a>
-  </div>
+  <h1>Welcome to Prince Tikka Karahi</h1>
+  <p>Apni pasand ka khana online order karein.<br>
+  Fresh food, great taste, delivered to your door.</p>
+  <a href="#menu"><button class="btn">Explore Menu</button></a>
 </section>
 
-<section id="categories">
-  <div class="section-heading"><h2>Our Categories</h2><p>Apni pasand ka zaiqa select karein</p></div>
-  <div class="categories" id="categoriesList"><p class="category-message">Loading categories...</p></div>
-</section>
+<main class="container">
 
-<section class="menu-area" id="menu">
-  <div class="section-heading"><h2>Our Food Menu</h2><p>Fresh food, delicious taste</p></div>
-  <div class="menu-toolbar">
-    <h3 id="menuTitle">All Available Food</h3>
-    <button class="add-btn" onclick="showAllProducts()">Show All Food</button>
+<section id="menu">
+  <h2 class="section-title">Our Menu</h2>
+  <div class="categories" id="categories">
+    <button class="category-btn active" data-id="all">All Items</button>
   </div>
-  <div class="menu-grid" id="productsList"><div class="empty-menu"><h3>Loading menu...</h3></div></div>
+  <div class="grid" id="products">
+    <div class="empty">Menu load ho raha hai...</div>
+  </div>
 </section>
 
 <section id="deals">
-  <div class="section-heading"><h2>Special Deals</h2><p>Family aur friends ke liye special combinations</p></div>
-  <div class="deals-grid" id="dealsList"><div class="empty-state">Loading deals...</div></div>
-</section>
-
-<section id="contact">
-  <div class="section-heading"><h2>Restaurant Information</h2><p>Hum se rabta karein ya restaurant visit karein</p></div>
-  <div class="info-grid">
-    <div class="info-card"><div class="emoji">📍</div><h3>Our Location</h3><p>Shareef Plaza, Opposite Kotla Larri Adda,<br>Kotla Arab Ali Khan, District Gujrat, Pakistan</p></div>
-    <div class="info-card"><div class="emoji">📞</div><h3>Call / WhatsApp</h3><p>0300 8186890</p></div>
-    <div class="info-card"><div class="emoji">🕒</div><h3>Opening Hours</h3><p>Open 24 Hours</p></div>
+  <h2 class="section-title">Special Deals</h2>
+  <div class="grid" id="dealsGrid">
+    <div class="empty">Deals load ho rahi hain...</div>
   </div>
 </section>
 
-<section class="order-section">
-  <h2>Hungry? Let's Order!</h2><p>Online order karein ya WhatsApp par hum se rabta karein.</p>
-  <a class="main-button" href="https://wa.me/923008186890" target="_blank" rel="noopener">Order on WhatsApp</a>
-  <a class="main-button" href="tel:03008186890">Call Restaurant</a>
+<section id="cart" class="panel">
+  <h2 class="section-title">Your Cart</h2>
+  <div id="cartItems">
+    <div class="empty">Your cart is empty.</div>
+  </div>
+
+  <div id="cartSummary" style="display:none">
+    <div class="total-row">
+      <span>Subtotal</span>
+      <strong>Rs. <span id="subtotal">0</span></strong>
+    </div>
+    <div class="total-row">
+      <span>Delivery Charges</span>
+      <strong>Rs. <span id="delivery">0</span></strong>
+    </div>
+    <hr>
+    <div class="total-row">
+      <strong>Total</strong>
+      <strong>Rs. <span id="total">0</span></strong>
+    </div>
+  </div>
 </section>
+
+<section id="checkout" class="panel">
+  <h2 class="section-title">Checkout</h2>
+
+  <form id="checkoutForm">
+    <label>Your Name</label>
+    <input class="field" id="customerName" required placeholder="Enter your full name">
+
+    <label>Phone Number</label>
+    <input class="field" id="customerPhone" required type="tel" placeholder="03XXXXXXXXX">
+
+    <label>Delivery Address</label>
+    <textarea class="field" id="customerAddress" required rows="3" placeholder="Enter complete delivery address"></textarea>
+
+    <label>Payment Method</label>
+    <label class="payment-option">
+      <input type="radio" name="payment" value="Cash on Delivery" checked>
+      Cash on Delivery
+    </label>
+    <label class="payment-option">
+      <input type="radio" name="payment" value="JazzCash">
+      JazzCash
+    </label>
+
+    <div id="jazzcashInfo" style="display:none;background:#fff5e8;padding:12px;border-radius:8px;margin:10px 0">
+      <strong>JazzCash Account</strong><br>
+      Account Name: NAJEEB AL RAHMAN TABASSUM<br>
+      Account Number: 0300 8186890
+      <p style="font-size:13px">Payment karne ke baad transaction ID / receipt reference neeche likhein.</p>
+    </div>
+
+    <label>JazzCash Transaction ID / Receipt (if applicable)</label>
+    <input class="field" id="receipt" placeholder="Optional for Cash on Delivery">
+
+    <button class="btn" id="orderButton" type="submit" style="width:100%">
+      Place Order
+    </button>
+    <div id="message"></div>
+  </form>
+</section>
+
+<section id="contact" class="panel" style="text-align:center">
+  <h2 class="section-title">Contact Us</h2>
+  <p><strong>Prince Tikka Karahi</strong></p>
+  <p>Shareef Plaza, Opposite Kotla Larri Adda,<br>
+  Kotla Arab Ali Khan, District Gujrat, Pakistan</p>
+  <p>Open 24 Hours</p>
+  <p>Phone: <a href="tel:03008186890">0300 8186890</a></p>
+  <p>WhatsApp: <a href="https://wa.me/923008186890">Chat on WhatsApp</a></p>
+</section>
+
 </main>
 
 <footer>
-  <h2>PRINCE <span>TIKKA KARAHI</span></h2><p>Delicious Food | Royal Taste</p>
-  <p>Kotla Arab Ali Khan, District Gujrat, Pakistan</p><p>Phone: 0300 8186890</p>
-  <p>© 2026 Prince Tikka Karahi. All Rights Reserved.</p>
+  <h3>PRINCE TIKKA KARAHI</h3>
+  <p>پس تم اپنے رب کی کون کون سی نعمتوں کو جھٹلاؤ گے؟</p>
+  <p>© 2026 Prince Tikka Karahi. All rights reserved.</p>
 </footer>
-<a class="floating-whatsapp" href="https://wa.me/923008186890" target="_blank" rel="noopener">WhatsApp</a>
 
-<div class="modal-backdrop" id="cartModal" onclick="backdropClose(event)">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
-    <div class="modal-head"><h2 id="cartHeading">Your Cart</h2><button class="close-btn" onclick="closeCart()">✕</button></div>
-    <div id="cartContents"></div>
-   <div id="orderSuccess" class="success-panel hidden">
-  <div class="success-icon">✅</div>
-  <h2>Order Submitted Successfully!</h2>
-  <p>Your order has been sent to the admin for confirmation.</p>
-  <p>You will receive a confirmation message within 2–3 minutes.</p>
-  <p>Thank you for choosing Prince Tikka Karahi! ❤️</p>
-  <button class="primary-btn" onclick="closeCart()">Continue</button>
-</div>
-    <div id="checkoutArea" class="hidden">
-      <div class="total-line"><span>Subtotal</span><strong id="subtotalText">Rs. 0</strong></div>
-      <div class="total-line"><span>Delivery charges</span><strong id="deliveryText">Rs. 0</strong></div>
-      <div class="total-line grand-total"><span>Total</span><strong id="grandTotalText">Rs. 0</strong></div>
-      <form class="checkout-form" id="checkoutForm">
-        <label>Customer name<input id="customerName" required maxlength="100" placeholder="Apna naam"></label>
-        <label>Phone number<input id="customerPhone" required type="tel" maxlength="30" placeholder="03XX XXXXXXX"></label>
-        <label>Delivery address<textarea id="customerAddress" required maxlength="500" placeholder="Mukammal address"></textarea></label>
-        <label>Payment method
-          <select id="paymentMethod" required>
-            <option value="Cash on Delivery">Cash on Delivery</option>
-            <option value="JazzCash">JazzCash (manual verification)</option>
-          </select>
-        </label>
-        <div id="jazzcashHelp" class="notice hidden">JazzCash payment abhi automatic verify nahi hoti. Payment karne ke baad transaction ID / receipt reference neeche likhein. Restaurant staff manually verify karega. Payment verify hone tak order pending rahega.</div>
-        <label id="receiptLabel" class="hidden">JazzCash transaction ID / receipt reference<input id="receiptInput" maxlength="250" placeholder="Transaction ID ya receipt reference"></label>
-        <p class="form-help">Order submit karne par restaurant ko aapki details aur items mil jayenge. Restaurant aapka order confirm karega.</p>
-        <button class="primary-btn" id="placeOrderBtn" type="submit">Place Order</button>
-        <p id="orderMessage" class="form-help" role="status"></p>
-      </form>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-"use strict";
-
-// Public/publishable key is intended for browser use. Never put a service_role key here.
 const SUPABASE_URL = "https://hedyvinvceyxvodinxna.supabase.co";
 const SUPABASE_KEY = "sb_publishable_JxQoH9iQ0sEhGlBJRnsBnA_C9piV2Ei";
-const DELIVERY_CHARGE = 0; // Change this amount when the restaurant sets its delivery fee.
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let categories = [];
-let products = [];
-let deals = [];
-let dealContents = {};
+const DELIVERY_CHARGES = 0;
+
+let allProducts = [];
+let allCategories = [];
+let allDeals = [];
 let cart = [];
-let selectedCategoryId = null;
+let activeCategory = "all";
+let toastTimer;
 
-const money = amount => "Rs. " + Number(amount || 0).toLocaleString("en-PK");
-const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[ch]));
-
-function categoryEmoji(name) {
-  const n = String(name || "").toLowerCase();
-  if (n.includes("karahi")) return "🍲";
-  if (n.includes("tikka") || n.includes("bbq")) return "🍗";
-  if (n.includes("fast")) return "🍟";
-  if (n.includes("drink")) return "🥤";
-  return "🍽️";
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
 }
 
-function showMessage(container, message) {
-  container.innerHTML = '<div class="empty-state">' + safe(message) + '</div>';
+function money(value) {
+  return Number(value || 0).toLocaleString("en-PK");
 }
 
-async function loadCategories() {
-  const box = document.getElementById("categoriesList");
-  const {data,error} = await supabaseClient.from("categories")
-    .select("id,name,active").eq("active",true).order("id",{ascending:true});
-  if (error) {
-    console.error("Categories:",error);
-    box.innerHTML = '<p class="category-message">Categories load nahi ho sakin. Supabase policies check karein.</p>';
-    return;
+function validPrice(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function showToast(
+  title = "Added to Cart!",
+  detail = "Your item has been added to your cart successfully."
+) {
+  const toast = document.getElementById("toast");
+  toast.innerHTML =
+    `<strong>${escapeHTML(title)}</strong><span>${escapeHTML(detail)}</span>`;
+
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+
+/*
+  ADMIN PRICE DATA FORMAT:
+
+  Multiple options:
+  [
+    {"name":"Small","price":650},
+    {"name":"Medium","price":1200},
+    {"name":"Large","price":1700},
+    {"name":"Family","price":2300}
+  ]
+
+  Half / Full:
+  [
+    {"name":"Half","price":900},
+    {"name":"Full","price":1700}
+  ]
+
+  Custom options:
+  [
+    {"name":"Regular","price":200},
+    {"name":"Large","price":300}
+  ]
+
+  A missing or zero price is displayed as Rate pending.
+*/
+
+// Convert variants from Supabase into a standard format.
+function readVariants(product) {
+  const saved = product.variants;
+
+  if (Array.isArray(saved)) {
+    return saved.map(v => ({
+      name: String(v.name || v.label || v.size || "Option"),
+      price: validPrice(v.price)
+    }));
   }
-  categories = data || [];
-  if (!categories.length) {
-    box.innerHTML = '<p class="category-message">Abhi koi active category available nahi.</p>';
-    return;
+
+  if (saved && typeof saved === "object") {
+    return Object.entries(saved).map(([name, value]) => ({
+      name,
+      price: validPrice(
+        typeof value === "object" && value !== null
+          ? value.price
+          : value
+      )
+    }));
   }
-  box.innerHTML = categories.map(c => `
-    <button type="button" class="category" data-category-id="${safe(c.id)}" onclick="selectCategory('${safe(c.id)}')">
-      <div class="emoji">${categoryEmoji(c.name)}</div><h3>${safe(c.name)}</h3>
-    </button>`).join("");
+
+  return [];
 }
 
-function selectCategory(id) {
-  selectedCategoryId = String(id);
-  document.querySelectorAll(".category").forEach(el => {
-    el.classList.toggle("active", el.dataset.categoryId === selectedCategoryId);
+// Get all available pricing options for a product.
+function getOptions(product) {
+  const category = allCategories.find(
+    c => String(c.id) === String(product.category_id)
+  );
+
+  const isPizza =
+    category?.name?.trim().toLowerCase() === "pizza" ||
+    String(product.category_id) === "14";
+
+  const savedVariants = readVariants(product);
+
+  // Pizza always shows all four sizes.
+  if (isPizza) {
+    const sizes = ["Small", "Medium", "Large", "Family"];
+
+    return sizes.map(name => {
+      const found = savedVariants.find(
+        v => v.name.toLowerCase() === name.toLowerCase()
+      );
+
+      return {
+        name,
+        price: found ? found.price : null
+      };
+    });
+  }
+
+  // Admin-created custom options take priority.
+  if (savedVariants.length) {
+    return savedVariants;
+  }
+
+  // Existing Half / Full prices are supported.
+  const hasHalf = product.price_half !== null &&
+                  product.price_half !== undefined;
+
+  const hasFull = product.price_full !== null &&
+                  product.price_full !== undefined;
+
+  if (hasHalf || hasFull) {
+    const options = [];
+
+    if (hasHalf) {
+      options.push({
+        name:"Half",
+        price:validPrice(product.price_half)
+      });
+    }
+
+    if (hasFull) {
+      options.push({
+        name:"Full",
+        price:validPrice(product.price_full)
+      });
+    }
+
+    return options;
+  }
+
+  // Products with one price use the normal price column.
+  return [{
+    name:"",
+    price:validPrice(product.price)
+  }];
+}
+
+function productHasChoices(product) {
+  const category = allCategories.find(
+    c => String(c.id) === String(product.category_id)
+  );
+
+  const isPizza =
+    category?.name?.trim().toLowerCase() === "pizza" ||
+    String(product.category_id) === "14";
+
+  if (isPizza) return true;
+
+  if (readVariants(product).length) return true;
+
+  return product.price_half != null || product.price_full != null;
+}
+
+async function loadWebsite() {
+  const [catRes, productRes, dealRes] = await Promise.all([
+    db.from("categories").select("*").eq("active", true).order("id"),
+
+    db.from("products")
+      .select("id,name,description,category_id,price,image_url,stock,available,price_half,price_full,variants")
+      .eq("available", true)
+      .order("id"),
+
+    db.from("deals").select("*").eq("active", true).order("id")
+  ]);
+
+  if (catRes.error) throw catRes.error;
+  if (productRes.error) throw productRes.error;
+  if (dealRes.error) throw dealRes.error;
+
+  allCategories = catRes.data || [];
+  allProducts = productRes.data || [];
+  allDeals = dealRes.data || [];
+
+  renderCategories();
+  renderProducts();
+  renderDeals();
+}
+
+function renderCategories() {
+  const holder = document.getElementById("categories");
+
+  holder.innerHTML =
+    `<button class="category-btn ${activeCategory === "all" ? "active" : ""}" data-id="all">All Items</button>`;
+
+  allCategories.forEach(cat => {
+    holder.innerHTML += `
+      <button class="category-btn ${
+        String(activeCategory) === String(cat.id) ? "active" : ""
+      }" data-id="${escapeHTML(cat.id)}">
+        ${escapeHTML(cat.name)}
+      </button>`;
   });
-  const category = categories.find(c => String(c.id) === selectedCategoryId);
-  document.getElementById("menuTitle").textContent = category ? category.name : "Selected Category";
-  renderProducts();
-  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
-}
 
-function showAllProducts() {
-  selectedCategoryId = null;
-  document.querySelectorAll(".category").forEach(el => el.classList.remove("active"));
-  document.getElementById("menuTitle").textContent = "All Available Food";
-  renderProducts();
-}
-
-async function loadProducts() {
-  const box = document.getElementById("productsList");
-  const {data,error} = await supabaseClient.from("products")
-    .select("id,name,description,category_id,price,image_url,stock,available")
-    .eq("available",true).order("name",{ascending:true});
-  if (error) {
-    console.error("Products:",error);
-    showMessage(box,"Food menu load nahi ho saka. Products table ki public read policy check karein.");
-    return;
-  }
-  products = (data || []).filter(p => Number(p.stock ?? 0) > 0);
-  renderProducts();
+  holder.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.id;
+      renderCategories();
+      renderProducts();
+    });
+  });
 }
 
 function renderProducts() {
-  const box = document.getElementById("productsList");
-  const visible = selectedCategoryId === null ? products :
-    products.filter(p => String(p.category_id) === selectedCategoryId);
-  if (!visible.length) {
-    showMessage(box, selectedCategoryId === null ?
-      "Abhi menu mein available food nahi hai." :
-      "Is category mein abhi koi available product nahi hai.");
+  const holder = document.getElementById("products");
+
+  const filtered = activeCategory === "all"
+    ? allProducts
+    : allProducts.filter(p =>
+        String(p.category_id) === String(activeCategory)
+      );
+
+  if (!filtered.length) {
+    holder.innerHTML =
+      `<div class="empty">Is category mein abhi items available nahi hain.</div>`;
     return;
   }
-  box.innerHTML = visible.map(p => {
-    const image = p.image_url ? safe(p.image_url) : "";
-    return `<article class="product-card">
-      ${image ? `<img src="${image}" alt="${safe(p.name)}" loading="lazy" onerror="this.style.display='none'">` : ""}
-      <div class="product-body">
-        <h3>${safe(p.name)}</h3><p>${safe(p.description || "Fresh and delicious.")}</p>
-        <div class="product-bottom"><span class="price">${money(p.price)}</span>
-          <button class="add-btn" onclick="addProduct('${safe(p.id)}')">Add to Cart</button></div>
-        <div class="stock-note">Available stock: ${safe(p.stock)}</div>
-      </div></article>`;
+
+  holder.innerHTML = filtered.map(p => {
+    const options = getOptions(p);
+    const hasChoices = productHasChoices(p);
+
+    const availablePrice = options.find(o => o.price !== null)?.price;
+
+    const priceText = hasChoices
+      ? "Select your size / option"
+      : availablePrice
+        ? `Rs. ${money(availablePrice)}`
+        : "Rate not added yet";
+
+    return `
+      <article class="card">
+        ${
+          p.image_url
+            ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none'">`
+            : `<div style="height:135px;background:#e8edf4;display:grid;place-items:center;color:#8793a5">Prince Tikka Karahi</div>`
+        }
+
+        <div class="card-content">
+          <h3>${escapeHTML(p.name)}</h3>
+          <p>${escapeHTML(p.description || "")}</p>
+          <div class="price">${priceText}</div>
+
+          ${
+            hasChoices
+              ? `
+                <select id="option-${escapeHTML(p.id)}" aria-label="Select size or option">
+                  ${options.map((o,i) => `
+                    <option value="${i}">
+                      ${escapeHTML(o.name)}
+                      ${
+                        o.price !== null
+                          ? "- Rs. " + money(o.price)
+                          : "- Rate pending"
+                      }
+                    </option>
+                  `).join("")}
+                </select>
+              `
+              : ""
+          }
+
+          <button class="btn add-product" data-id="${escapeHTML(p.id)}">
+            Add to Cart
+          </button>
+        </div>
+      </article>`;
   }).join("");
-}
 
-async function loadDeals() {
-  const box = document.getElementById("dealsList");
-  const {data,error} = await supabaseClient.from("deals")
-    .select("id,name,description,price,image_url,active").eq("active",true).order("id",{ascending:true});
-  if (error) {
-    console.error("Deals:",error);
-    showMessage(box,"Deals abhi load nahi ho sakin.");
-    return;
-  }
-  deals = data || [];
-  if (!deals.length) {
-    showMessage(box,"Abhi koi active deal available nahi.");
-    return;
-  }
-  const {data:links,error:linkError} = await supabaseClient.from("deal_items")
-    .select("id,deal_id,product_id,quantity");
-  if (linkError) console.warn("Deal items:",linkError.message);
-  const productIds = [...new Set((links || []).map(x => x.product_id))];
-  let dealProducts = [];
-  if (productIds.length) {
-    const result = await supabaseClient.from("products").select("id,name").in("id",productIds);
-    if (!result.error) dealProducts = result.data || [];
-  }
-  dealContents = {};
-  (links || []).forEach(link => {
-    const prod = dealProducts.find(p => String(p.id) === String(link.product_id));
-    if (!dealContents[String(link.deal_id)]) dealContents[String(link.deal_id)] = [];
-    if (prod) dealContents[String(link.deal_id)].push(`${prod.name} × ${link.quantity}`);
+  holder.querySelectorAll(".add-product").forEach(btn => {
+    const product = allProducts.find(
+      p => String(p.id) === btn.dataset.id
+    );
+
+    if (!product) return;
+
+    const options = getOptions(product);
+    const hasChoices = productHasChoices(product);
+
+    const select = hasChoices
+      ? document.getElementById(`option-${product.id}`)
+      : null;
+
+    function updateButton() {
+      const chosen = hasChoices
+        ? options[Number(select.value)]
+        : options[0];
+
+      const priceIsMissing = !chosen || chosen.price === null;
+
+      btn.disabled = priceIsMissing;
+      btn.textContent = priceIsMissing
+        ? "Rate Not Added Yet"
+        : "Add to Cart";
+    }
+
+    if (select) {
+      select.addEventListener("change", updateButton);
+    }
+
+    updateButton();
+
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+
+      const chosen = hasChoices
+        ? options[Number(select.value)]
+        : options[0];
+
+      if (!chosen || chosen.price === null) return;
+
+      addToCart({
+        key:hasChoices
+          ? `product-${product.id}-${chosen.name}`
+          : `product-${product.id}`,
+
+        product_id:product.id,
+        deal_id:null,
+        name:product.name,
+        option:chosen.name,
+        price:chosen.price
+      });
+    });
   });
-  box.innerHTML = deals.map(d => `
-    <article class="deal-card">
-      ${d.image_url ? `<img src="${safe(d.image_url)}" alt="${safe(d.name)}" loading="lazy" onerror="this.style.display='none'">` : ""}
-      <div class="product-body"><h3>${safe(d.name)}</h3>
-        <p>${safe(d.description || "Special restaurant deal.")}</p>
-        <div class="deal-items">${(dealContents[String(d.id)] || []).map(safe).join("<br>") || "Combo details available at restaurant."}</div>
-        <div class="product-bottom"><span class="price">${money(d.price)}</span>
-        <button class="add-btn" onclick="addDeal('${safe(d.id)}')">Add Deal</button></div>
-      </div>
-    </article>`).join("");
 }
 
-function addProduct(id) {
-  const product = products.find(p => String(p.id) === String(id));
-  if (!product) return;
-  const existing = cart.find(x => x.type === "product" && String(x.id) === String(id));
-  if (existing) {
-    if (existing.quantity >= Number(product.stock)) {
-      alert("Is product ka available stock itna hi hai.");
+function renderDeals() {
+  const holder = document.getElementById("dealsGrid");
+
+  if (!allDeals.length) {
+    holder.innerHTML =
+      `<div class="empty">Special deals jald available hongi.</div>`;
+    return;
+  }
+
+  holder.innerHTML = allDeals.map(d => `
+    <article class="card">
+      ${
+        d.image_url
+          ? `<img src="${escapeHTML(d.image_url)}" alt="${escapeHTML(d.name)}" loading="lazy" onerror="this.style.display='none'">`
+          : ""
+      }
+      <div class="card-content">
+        <h3>${escapeHTML(d.name)}</h3>
+        <p>${escapeHTML(d.description || "")}</p>
+        <div class="price">Rs. ${money(d.price)}</div>
+        <button class="btn add-deal" data-id="${escapeHTML(d.id)}">Add to Cart</button>
+      </div>
+    </article>
+  `).join("");
+
+  holder.querySelectorAll(".add-deal").forEach(btn => {
+    const deal = allDeals.find(d => String(d.id) === btn.dataset.id);
+
+    if (!deal || !validPrice(deal.price)) {
+      btn.disabled = true;
+      btn.textContent = "Rate Not Added Yet";
       return;
     }
-    existing.quantity++;
+
+    btn.addEventListener("click", () => {
+      addToCart({
+        key:`deal-${deal.id}`,
+        product_id:null,
+        deal_id:deal.id,
+        name:deal.name,
+        option:"",
+        price:Number(deal.price)
+      });
+    });
+  });
+}
+
+function addToCart(item) {
+  const existing = cart.find(c => c.key === item.key);
+
+  if (existing) {
+    existing.quantity += 1;
   } else {
-    cart.push({type:"product",id:product.id,name:product.name,price:Number(product.price),quantity:1,stock:Number(product.stock)});
+    cart.push({...item, quantity:1});
   }
-  updateCartCount();
-}
 
-function addDeal(id) {
-  const deal = deals.find(d => String(d.id) === String(id));
-  if (!deal) return;
-  const existing = cart.find(x => x.type === "deal" && String(x.id) === String(id));
-  if (existing) existing.quantity++;
-  else cart.push({type:"deal",id:deal.id,name:deal.name,price:Number(deal.price),quantity:1});
-  updateCartCount();
-}
-
-function updateCartCount() {
-  document.getElementById("cartCount").textContent = cart.reduce((sum,item) => sum + item.quantity,0);
-}
-
-function cartSubtotal() {
-  return cart.reduce((sum,item) => sum + item.price * item.quantity,0);
-}
-
-function openCart() {
   renderCart();
-  document.getElementById("cartModal").classList.add("open");
+  showToast();
 }
-function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
-function backdropClose(event) { if (event.target.id === "cartModal") closeCart(); }
 
-function changeQuantity(type,id,delta) {
-  const item = cart.find(x => x.type === type && String(x.id) === String(id));
+function changeQuantity(key, amount) {
+  const item = cart.find(c => c.key === key);
   if (!item) return;
-  const next = item.quantity + delta;
-  if (next <= 0) cart = cart.filter(x => !(x.type === type && String(x.id) === String(id)));
-  else if (type === "product" && next > item.stock) alert("Is product ka available stock itna hi hai.");
-  else item.quantity = next;
-  updateCartCount();
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(c => c.key !== key);
+  }
+
   renderCart();
 }
 
 function renderCart() {
-  const box = document.getElementById("cartContents");
-  const checkout = document.getElementById("checkoutArea");
+  const holder = document.getElementById("cartItems");
+
+  const count = cart.reduce(
+    (sum,item) => sum + item.quantity, 0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+
   if (!cart.length) {
-    box.innerHTML = '<div class="empty-state"><h3>Aapka cart empty hai</h3><p>Menu se apni pasand ka khana add karein.</p></div>';
-    checkout.classList.add("hidden");
+    holder.innerHTML = `<div class="empty">Your cart is empty.</div>`;
+    document.getElementById("cartSummary").style.display = "none";
     return;
   }
-  box.innerHTML = cart.map(item => `
-    <div class="cart-line"><div><strong>${safe(item.name)}</strong><div>${money(item.price)} each</div>
-      <div class="qty-controls">
-        <button onclick="changeQuantity('${item.type}','${safe(item.id)}',-1)">−</button>
-        <span>${item.quantity}</span>
-        <button onclick="changeQuantity('${item.type}','${safe(item.id)}',1)">+</button>
-        <button class="remove-btn" onclick="changeQuantity('${item.type}','${safe(item.id)}',-${item.quantity})">Remove</button>
-      </div></div><strong>${money(item.price * item.quantity)}</strong></div>`).join("");
-  checkout.classList.remove("hidden");
-  const subtotal = cartSubtotal();
-  document.getElementById("subtotalText").textContent = money(subtotal);
-  document.getElementById("deliveryText").textContent = money(DELIVERY_CHARGE);
-  document.getElementById("grandTotalText").textContent = money(subtotal + DELIVERY_CHARGE);
+
+  holder.innerHTML = cart.map(item => `
+    <div class="cart-line">
+      <div>
+        <strong>${escapeHTML(item.name)}</strong>
+        ${
+          item.option
+            ? `<small> (${escapeHTML(item.option)})</small>`
+            : ""
+        }
+        <div>Rs. ${money(item.price)} × ${item.quantity}</div>
+      </div>
+
+      <div class="qty">
+        <button type="button" data-key="${escapeHTML(item.key)}" data-change="-1">−</button>
+        <strong>${item.quantity}</strong>
+        <button type="button" data-key="${escapeHTML(item.key)}" data-change="1">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  holder.querySelectorAll("button[data-change]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      changeQuantity(btn.dataset.key, Number(btn.dataset.change));
+    });
+  });
+
+  const subtotal = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("subtotal").textContent = money(subtotal);
+  document.getElementById("delivery").textContent = money(DELIVERY_CHARGES);
+  document.getElementById("total").textContent =
+    money(subtotal + DELIVERY_CHARGES);
+
+  document.getElementById("cartSummary").style.display = "block";
 }
 
-document.getElementById("paymentMethod").addEventListener("change",event => {
-  const jazz = event.target.value === "JazzCash";
-  document.getElementById("jazzcashHelp").classList.toggle("hidden",!jazz);
-  document.getElementById("receiptLabel").classList.toggle("hidden",!jazz);
+document.querySelectorAll('input[name="payment"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    document.getElementById("jazzcashInfo").style.display =
+      document.querySelector('input[name="payment"]:checked').value === "JazzCash"
+        ? "block"
+        : "none";
+  });
 });
 
 document.getElementById("checkoutForm").addEventListener("submit", async event => {
   event.preventDefault();
-  if (!cart.length) return;
-  const button = document.getElementById("placeOrderBtn");
-  const message = document.getElementById("orderMessage");
-  const paymentMethod = document.getElementById("paymentMethod").value;
-  const receipt = paymentMethod === "JazzCash" ? document.getElementById("receiptInput").value.trim() : "";
-  if (paymentMethod === "JazzCash" && !receipt) {
-    message.textContent = "JazzCash transaction ID / receipt reference likhein.";
+
+  const message = document.getElementById("message");
+  const button = document.getElementById("orderButton");
+
+  message.style.display = "none";
+
+  if (!cart.length) {
+    message.className = "error";
+    message.textContent = "Please pehle cart mein items add karein.";
     return;
   }
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  message.textContent = "";
-  const subtotal = cartSubtotal();
+
+  const customerName = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+
+  const paymentMethod =
+    document.querySelector('input[name="payment"]:checked').value;
+
+  const receipt = document.getElementById("receipt").value.trim();
+
+  if (!customerName || !phone || !address) {
+    message.className = "error";
+    message.textContent = "Please tamam required details fill karein.";
+    return;
+  }
+
+  const subtotal = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity, 0
+  );
+
   const orderItems = cart.map(item => ({
-    type:item.type,
-    id:item.id,
+    product_id:item.product_id,
+    deal_id:item.deal_id,
     name:item.name,
+    option:item.option,
     price:item.price,
     quantity:item.quantity
   }));
+
   const order = {
-    customer_name:document.getElementById("customerName").value.trim(),
-    phone:document.getElementById("customerPhone").value.trim(),
-    address:document.getElementById("customerAddress").value.trim(),
+    customer_name:customerName,
+    phone,
+    address,
     items:orderItems,
-    subtotal:subtotal,
-    delivery_charges:DELIVERY_CHARGE,
-    total:subtotal + DELIVERY_CHARGE,
+    subtotal,
+    delivery_charges:DELIVERY_CHARGES,
+    total:subtotal + DELIVERY_CHARGES,
     payment_method:paymentMethod,
     payment_status:"pending",
     receipt:receipt || null,
     status:"pending"
   };
-  const {error} = await supabaseClient.from("orders").insert(order);
-  button.disabled = false;
-  button.textContent = "Place Order";
-  if (error) {
-    console.error("Order submit:",error);
-    message.textContent = "Order submit nahi hua: " + error.message + ". Supabase orders policy aur column names check karne honge.";
-    return;
+
+  button.disabled = true;
+  button.textContent = "Sending Order...";
+
+  try {
+    const {error} = await db.from("orders").insert([order]);
+
+    if (error) throw error;
+
+    cart = [];
+    renderCart();
+
+    message.className = "success";
+    message.innerHTML =
+      "<strong>Your order has been submitted!</strong><br>" +
+      "Your order has been sent to the admin for confirmation. " +
+      "You will receive a confirmation message in 2 to 3 minutes.";
+
+    document.getElementById("checkoutForm").reset();
+    document.getElementById("jazzcashInfo").style.display = "none";
+
+    message.scrollIntoView({behavior:"smooth",block:"center"});
+
+  } catch (error) {
+    console.error("Order error:", error);
+
+    message.className = "error";
+    message.textContent =
+      "Order submit nahi hua. Please dobara try karein ya WhatsApp par order karein.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Place Order";
   }
- cart = [];
-updateCartCount();
-
-document.getElementById("checkoutForm").reset();
-document.getElementById("jazzcashHelp").classList.add("hidden");
-document.getElementById("receiptLabel").classList.add("hidden");
-
-document.getElementById("cartContents").classList.add("hidden");
-document.getElementById("checkoutArea").classList.add("hidden");
-document.getElementById("orderSuccess").classList.remove("hidden");
 });
 
-async function initWebsite() {
-  await loadCategories();
-  await Promise.all([loadProducts(),loadDeals()]);
-}
-initWebsite();
+loadWebsite().catch(error => {
+  console.error(error);
+  document.getElementById("products").innerHTML =
+    `<div class="empty">Menu load nahi ho saka. Internet connection check karein.</div>`;
+});
 </script>
+
 </body>
 </html>
