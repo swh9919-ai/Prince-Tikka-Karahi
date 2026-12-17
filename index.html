@@ -256,24 +256,9 @@ footer span { color: #ff5965; }
   </div>
 </section>
 
-<section id="categories">
-  <div class="section-heading">
-    <h2>Our Categories</h2>
-    <p>Apni pasand ka zaiqa select karein</p>
-  </div>
-  <div class="categories">
-    <div class="category">
-      <div class="emoji">🍲</div>
-      <h3>Karahi</h3>
-    </div>
-    <div class="category">
-      <div class="emoji">🍗</div>
-      <h3>Tikka & BBQ</h3>
-    </div>
-    <div class="category">
-      <div class="emoji">🍟</div>
-      <h3>Fast Food</h3>
-    </div>
+<div class="categories" id="categoriesList">
+  <p>Loading categories...</p>
+</div>
     <div class="category">
       <div class="emoji">🥤</div>
       <h3>Drinks & More</h3>
@@ -393,6 +378,35 @@ function showCart() {
 }
 
 testConnection();
+async function loadCategories() {
+  const container = document.getElementById("categoriesList");
+
+  const { data, error } = await supabaseClient
+    .from("categories")
+    .select("*")
+    .eq("active", true)
+    .order("id");
+
+  if (error) {
+    container.innerHTML = "<p>Categories load nahi ho sakin.</p>";
+    console.error(error.message);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>Abhi koi category available nahi.</p>";
+    return;
+  }
+
+  container.innerHTML = data.map(category => `
+    <div class="category">
+      <div class="emoji">🍽️</div>
+      <h3>${category.name}</h3>
+    </div>
+  `).join("");
+}
+
+loadCategories();
 </script>
 
 </body>
