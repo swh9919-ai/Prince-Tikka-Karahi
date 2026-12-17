@@ -85,7 +85,26 @@ footer{background:#06152f;color:#fff;text-align:center;padding:28px 15px;line-he
 .checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:8px;margin-top:6px;background:#fff}
 .checkout-form textarea{min-height:75px;resize:vertical}
 .form-help{font-size:12px;color:#687386;line-height:1.5}
-.notice{padding:12px;border-radius:8px;background:#fff5e5;color:#704900;font-size:13px;line-height:1.5}
+.success-panel{
+  background:#f0fff4;
+  border:1px solid #86d9a0;
+  border-radius:12px;
+  padding:25px 18px;
+  text-align:center;
+  line-height:1.8;
+  color:#174b2b;
+}
+.success-panel h2{
+  color:#16803d;
+  margin:12px 0;
+}
+.success-icon{
+  font-size:55px;
+}
+.success-panel button{
+  margin-top:18px;
+}
+  .notice{padding:12px;border-radius:8px;background:#fff5e5;color:#704900;font-size:13px;line-height:1.5}
 .hidden{display:none!important}
 @media(max-width:850px){.menu-grid,.deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:12px}nav a{font-size:12px}.hero{min-height:370px;padding:50px 7%}section{padding:42px 6%}.menu-grid,.deals-grid,.info-grid{grid-template-columns:1fr}.product-card img,.deal-card img{height:200px}.arabic{font-size:21px}}
@@ -162,6 +181,14 @@ footer{background:#06152f;color:#fff;text-align:center;padding:28px 15px;line-he
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
     <div class="modal-head"><h2 id="cartHeading">Your Cart</h2><button class="close-btn" onclick="closeCart()">✕</button></div>
     <div id="cartContents"></div>
+   <div id="orderSuccess" class="success-panel hidden">
+  <div class="success-icon">✅</div>
+  <h2>Order Submitted Successfully!</h2>
+  <p>Your order has been sent to the admin for confirmation.</p>
+  <p>You will receive a confirmation message within 2–3 minutes.</p>
+  <p>Thank you for choosing Prince Tikka Karahi! ❤️</p>
+  <button class="primary-btn" onclick="closeCart()">Continue</button>
+</div>
     <div id="checkoutArea" class="hidden">
       <div class="total-line"><span>Subtotal</span><strong id="subtotalText">Rs. 0</strong></div>
       <div class="total-line"><span>Delivery charges</span><strong id="deliveryText">Rs. 0</strong></div>
@@ -460,14 +487,16 @@ document.getElementById("checkoutForm").addEventListener("submit", async event =
     message.textContent = "Order submit nahi hua: " + error.message + ". Supabase orders policy aur column names check karne honge.";
     return;
   }
-  message.textContent = "Shukriya! Aapka order submit ho gaya. Restaurant aapka order confirm karega.";
-  cart = [];
-  updateCartCount();
-  document.getElementById("checkoutForm").reset();
-  document.getElementById("jazzcashHelp").classList.add("hidden");
-  document.getElementById("receiptLabel").classList.add("hidden");
-  renderCart();
-  setTimeout(() => closeCart(),3500);
+ cart = [];
+updateCartCount();
+
+document.getElementById("checkoutForm").reset();
+document.getElementById("jazzcashHelp").classList.add("hidden");
+document.getElementById("receiptLabel").classList.add("hidden");
+
+document.getElementById("cartContents").classList.add("hidden");
+document.getElementById("checkoutArea").classList.add("hidden");
+document.getElementById("orderSuccess").classList.remove("hidden");
 });
 
 async function initWebsite() {
