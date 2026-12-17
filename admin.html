@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prince Tikka Karahi | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f2f4f8;color:#172033}
@@ -47,6 +48,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .check{width:auto;margin:0 7px 0 0}
 .deal-product{background:#f4f6fb;padding:10px;border-radius:7px;margin:8px 0}
 .small{font-size:12px;color:#687386}
+.price-box{background:#f4f6fb;border:1px solid #e1e5ed;padding:14px;border-radius:9px;margin:12px 0}
+.price-box h3{margin-bottom:8px}
 @media(max-width:600px){
 .stats{grid-template-columns:1fr}
 .form-grid{grid-template-columns:1fr}
@@ -93,7 +96,7 @@ header{padding:15px}
 
 <nav class="tabs">
 <button class="blue" onclick="openTab('ordersTab')">Orders</button>
-<button class="blue" onclick="openTab('productsTab')">Menu</button>
+<button class="blue" onclick="openTab('productsTab')">Menu & Prices</button>
 <button class="blue" onclick="openTab('categoriesTab')">Categories</button>
 <button class="blue" onclick="openTab('dealsTab')">Deals</button>
 </nav>
@@ -107,31 +110,89 @@ header{padding:15px}
 </section>
 
 <section id="productsTab" class="tab">
+
 <div class="card">
 <h3 id="productFormTitle">Add Food Item</h3>
+
 <form id="productForm">
 <input type="hidden" id="productId">
+
 <label>Food Name</label>
 <input id="productName" required placeholder="Example: Chicken Karahi">
+
 <label>Description</label>
 <textarea id="productDescription" rows="2" placeholder="Food description"></textarea>
-<div class="form-grid">
-<div><label>Category</label><select id="productCategory" required></select></div>
-<div><label>Price (Rs.)</label><input type="number" id="productPrice" min="0" required></div>
+
+<label>Category</label>
+<select id="productCategory" required></select>
+
+<label>Pricing Type</label>
+<select id="pricingMode">
+<option value="single">Single Price</option>
+<option value="half_full">Half / Full</option>
+<option value="pizza">Pizza Sizes</option>
+<option value="custom">Custom Options</option>
+</select>
+
+<div id="singlePriceBox" class="price-box">
+<h3>Single Product Price</h3>
+<label>Price (Rs.)</label>
+<input type="number" id="productPrice" min="0" value="0">
 </div>
+
+<div id="optionPriceBox" class="price-box hidden">
+<h3>Product Options & Prices</h3>
+<p class="muted">Har option ka naam aur price enter karo. Rate baad mein set karna ho to price blank chhor sakte ho.</p>
+
+<div class="form-grid">
+<div>
+<label>Option 1 Name</label>
+<input id="optionName1" placeholder="Small / Half / Regular">
+<label>Option 1 Price</label>
+<input id="optionPrice1" type="number" min="0" placeholder="Price">
+</div>
+<div>
+<label>Option 2 Name</label>
+<input id="optionName2" placeholder="Medium / Full / Large">
+<label>Option 2 Price</label>
+<input id="optionPrice2" type="number" min="0" placeholder="Price">
+</div>
+<div>
+<label>Option 3 Name</label>
+<input id="optionName3" placeholder="Large">
+<label>Option 3 Price</label>
+<input id="optionPrice3" type="number" min="0" placeholder="Price">
+</div>
+<div>
+<label>Option 4 Name</label>
+<input id="optionName4" placeholder="Family">
+<label>Option 4 Price</label>
+<input id="optionPrice4" type="number" min="0" placeholder="Price">
+</div>
+</div>
+</div>
+
 <label>Image URL</label>
 <input id="productImage" type="url" placeholder="https://example.com/image.jpg">
+
 <div class="form-grid">
-<div><label>Stock</label><input type="number" id="productStock" min="0" value="0"></div>
-<div style="padding-top:28px"><label><input class="check" type="checkbox" id="productAvailable" checked> Available</label></div>
+<div>
+<label>Stock</label>
+<input type="number" id="productStock" min="0" value="0">
 </div>
+<div style="padding-top:28px">
+<label><input class="check" type="checkbox" id="productAvailable" checked> Available</label>
+</div>
+</div>
+
 <button class="btn" type="submit" id="productSave">Save Food Item</button>
 <button class="gray" type="button" onclick="resetProductForm()">Clear</button>
 <p id="productMessage"></p>
 </form>
 </div>
+
 <div class="card">
-<h3>All Food Items</h3>
+<h3>All Food Items & Prices</h3>
 <div id="productsList"></div>
 </div>
 </section>
@@ -231,6 +292,8 @@ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
 el(id).classList.add("active");
 }
 
+/* LOGIN */
+
 el("loginForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
@@ -238,27 +301,28 @@ const btn=el("loginBtn");
 btn.disabled=true;
 btn.textContent="Logging in...";
 
+try{
 const {data,error}=await db.auth.signInWithPassword({
 email:el("email").value.trim(),
 password:el("password").value
 });
 
-btn.disabled=false;
-btn.textContent="Login to Dashboard";
+if(error)throw error;
 
-if(error){
-message("loginMessage","Login failed: "+error.message);
-return;
-}
-
-if(data.user.email!==ADMIN_EMAIL){
+if(data.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
 await db.auth.signOut();
-message("loginMessage","This account is not authorized as admin.");
-return;
+throw new Error("This account is not authorized as admin.");
 }
 
 showDashboard();
 await refreshAll();
+
+}catch(error){
+message("loginMessage","Login failed: "+error.message);
+}finally{
+btn.disabled=false;
+btn.textContent="Login to Dashboard";
+}
 });
 
 async function refreshAll(){
@@ -313,7 +377,7 @@ items=Array.isArray(o.items)?o.items:JSON.parse(o.items||"[]");
 }catch(e){}
 
 const itemHTML=items.map(i=>
-`<div>${safe(i.name)} × ${safe(i.quantity)} — ${money(Number(i.price||0)*Number(i.quantity||0))}</div>`
+`<div>${safe(i.name)} ${i.option?"("+safe(i.option)+")":""} × ${safe(i.quantity)} — ${money(Number(i.price||0)*Number(i.quantity||0))}</div>`
 ).join("");
 
 const status=String(o.status||"pending").toLowerCase();
@@ -344,17 +408,12 @@ ${status==="pending"?`
 }
 
 async function changeOrderStatus(id,status){
-
 if(!confirm("Order ko "+status+" karna hai?"))return;
 
-/* Open WhatsApp tab directly from the button click */
 const waWindow=window.open("about:blank","_blank");
 
-const {data:order,error:findError}=await db
-.from("orders")
-.select("*")
-.eq("id",id)
-.single();
+const {data:order,error:findError}=await db.from("orders")
+.select("*").eq("id",id).single();
 
 if(findError){
 if(waWindow)waWindow.close();
@@ -363,8 +422,7 @@ return;
 }
 
 const {error}=await db.from("orders")
-.update({status})
-.eq("id",id);
+.update({status}).eq("id",id);
 
 if(error){
 if(waWindow)waWindow.close();
@@ -392,7 +450,7 @@ Your order #${order.id} from Prince Tikka Karahi has been CONFIRMED!
 Order Total: Rs. ${order.total}
 
 Thank you for choosing Prince Tikka Karahi! 🍗`;
-}else if(status==="rejected"){
+}else{
 msg=`Assalam-o-Alaikum!
 
 We are sorry. Your order #${order.id} from Prince Tikka Karahi could not be accepted.
@@ -404,7 +462,6 @@ Prince Tikka Karahi`;
 
 if(phone && msg){
 const url="https://wa.me/"+phone+"?text="+encodeURIComponent(msg);
-
 if(waWindow){
 waWindow.location.href=url;
 }else{
@@ -414,7 +471,6 @@ alert("WhatsApp popup block ho gaya. Is link ko open karo:\n"+url);
 if(waWindow)waWindow.close();
 alert("Order status update ho gaya, lekin customer ka phone number valid nahi mila.");
 }
-
 }
 
 /* CATEGORIES */
@@ -505,7 +561,129 @@ await loadCategories();
 await loadProducts();
 }
 
-/* PRODUCTS / MENU */
+/* PRODUCT PRICING */
+
+function setPricingMode(mode,savedOptions=[]){
+el("pricingMode").value=mode;
+
+el("singlePriceBox").classList.toggle(
+"hidden",mode!=="single"
+);
+
+el("optionPriceBox").classList.toggle(
+"hidden",mode==="single"
+);
+
+const presets={
+half_full:["Half","Full","",""],
+pizza:["Small","Medium","Large","Family"],
+custom:["","","",""]
+};
+
+const names=presets[mode]||["","","",""];
+
+for(let i=1;i<=4;i++){
+const saved=savedOptions[i-1];
+
+el("optionName"+i).value=saved?saved.name:names[i-1];
+
+el("optionPrice"+i).value=
+saved && saved.price!==null && saved.price!==undefined
+?saved.price:"";
+}
+}
+
+function getSavedPricing(){
+const mode=el("pricingMode").value;
+
+if(mode==="single"){
+const price=Number(el("productPrice").value);
+
+if(!Number.isFinite(price)||price<=0){
+throw new Error("Single product ka valid price enter karo.");
+}
+
+return {
+price,
+variants:[],
+price_half:null,
+price_full:null
+};
+}
+
+const variants=[];
+
+for(let i=1;i<=4;i++){
+const name=el("optionName"+i).value.trim();
+const rawPrice=el("optionPrice"+i).value.trim();
+
+if(!name&&!rawPrice)continue;
+
+if(!name){
+throw new Error("Har price ke saath option ka naam bhi likho.");
+}
+
+const price=rawPrice===""?null:Number(rawPrice);
+
+if(price!==null&&(!Number.isFinite(price)||price<0)){
+throw new Error("Option ka price sahi enter karo.");
+}
+
+if(mode==="pizza"&&!["Small","Medium","Large","Family"].includes(name)){
+throw new Error("Pizza ke sizes Small, Medium, Large aur Family hone chahiye.");
+}
+
+if(variants.some(v=>v.name.toLowerCase()===name.toLowerCase())){
+throw new Error("Ek option ka naam do baar use na karo.");
+}
+
+variants.push({name,price});
+}
+
+if(mode==="pizza"){
+const required=["Small","Medium","Large","Family"];
+
+for(const size of required){
+if(!variants.some(v=>v.name===size)){
+throw new Error("Pizza ke chaaron sizes enter karo: Small, Medium, Large, Family.");
+}
+}
+}
+
+if(!variants.length){
+throw new Error("Kam az kam ek option enter karo.");
+}
+
+const firstPrice=variants.find(v=>v.price!==null&&v.price>0);
+const half=variants.find(v=>v.name.toLowerCase()==="half");
+const full=variants.find(v=>v.name.toLowerCase()==="full");
+
+return {
+price:firstPrice?firstPrice.price:0,
+variants,
+price_half:half?half.price:null,
+price_full:full?full.price:null
+};
+}
+
+el("pricingMode").addEventListener("change",()=>{
+setPricingMode(el("pricingMode").value);
+});
+
+el("productCategory").addEventListener("change",()=>{
+const selected=categories.find(c=>
+String(c.id)===String(el("productCategory").value)
+);
+
+if(selected&&(
+selected.name.trim().toLowerCase()==="pizza"||
+String(selected.id)==="14"
+)){
+setPricingMode("pizza");
+}
+});
+
+/* PRODUCTS */
 
 async function loadProducts(){
 const {data,error}=await db.from("products")
@@ -525,11 +703,27 @@ function renderProducts(){
 el("productsList").innerHTML=products.map(p=>{
 const cat=categories.find(c=>String(c.id)===String(p.category_id));
 
+let pricing="";
+
+if(Array.isArray(p.variants)&&p.variants.length){
+pricing=p.variants.map(v=>
+safe(v.name)+": "+(v.price==null?"Not set":money(v.price))
+).join(" | ");
+}else if(p.variants&&typeof p.variants==="object"&&!Array.isArray(p.variants)){
+pricing=Object.entries(p.variants).map(([name,value])=>
+safe(name)+": "+money(typeof value==="object"?value.price:value)
+).join(" | ");
+}else if(p.price_half!=null||p.price_full!=null){
+pricing="Half: "+(p.price_half??"Not set")+" | Full: "+(p.price_full??"Not set");
+}else{
+pricing=money(p.price);
+}
+
 return `<div class="product-row">
 ${p.image_url?`<img src="${safe(p.image_url)}" alt="">`:""}
 <div class="row-info">
 <b>${safe(p.name)}</b>
-<div>${money(p.price)}</div>
+<div>${pricing}</div>
 <div class="small">${safe(cat?.name||"No category")} · ${p.available?"Available":"Unavailable"}</div>
 </div>
 <div>
@@ -545,9 +739,11 @@ el("productForm").reset();
 el("productId").value="";
 el("productAvailable").checked=true;
 el("productStock").value=0;
+el("productPrice").value=0;
 el("productFormTitle").textContent="Add Food Item";
 el("productSave").textContent="Save Food Item";
 el("productMessage").textContent="";
+setPricingMode("single");
 }
 
 function editProduct(id){
@@ -558,10 +754,46 @@ el("productId").value=p.id;
 el("productName").value=p.name||"";
 el("productDescription").value=p.description||"";
 el("productCategory").value=p.category_id||"";
-el("productPrice").value=p.price||0;
+el("productPrice").value=p.price??0;
 el("productImage").value=p.image_url||"";
 el("productStock").value=p.stock??0;
 el("productAvailable").checked=!!p.available;
+
+let saved=[];
+
+if(Array.isArray(p.variants)){
+saved=p.variants;
+}else if(p.variants&&typeof p.variants==="object"){
+saved=Object.entries(p.variants).map(([name,value])=>({
+name,
+price:typeof value==="object"&&value!==null?value.price:value
+}));
+}
+
+const category=categories.find(c=>
+String(c.id)===String(p.category_id)
+);
+
+const isPizza=category?.name?.trim().toLowerCase()==="pizza"||
+String(p.category_id)==="14";
+
+let mode="single";
+
+if(isPizza){
+mode="pizza";
+}else if(saved.length){
+const names=saved.map(v=>String(v.name||"").toLowerCase());
+mode=names.includes("half")&&names.includes("full")
+?"half_full":"custom";
+}else if(p.price_half!=null||p.price_full!=null){
+mode="half_full";
+saved=[
+{name:"Half",price:p.price_half},
+{name:"Full",price:p.price_full}
+];
+}
+
+setPricingMode(mode,saved);
 
 el("productFormTitle").textContent="Edit Food Item";
 el("productSave").textContent="Update Food Item";
@@ -574,30 +806,50 @@ el("productForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
 const id=el("productId").value;
+let pricing;
+
+try{
+pricing=getSavedPricing();
+}catch(error){
+message("productMessage",error.message);
+return;
+}
 
 const row={
 name:el("productName").value.trim(),
 description:el("productDescription").value.trim(),
 category_id:el("productCategory").value,
-price:Number(el("productPrice").value),
+price:pricing.price,
+price_half:pricing.price_half,
+price_full:pricing.price_full,
+variants:pricing.variants,
 image_url:el("productImage").value.trim()||null,
 stock:Number(el("productStock").value||0),
 available:el("productAvailable").checked,
 updated_at:new Date().toISOString()
 };
 
+const saveButton=el("productSave");
+saveButton.disabled=true;
+saveButton.textContent="Saving...";
+
+try{
 const result=id
 ?await db.from("products").update(row).eq("id",id)
 :await db.from("products").insert(row);
 
-if(result.error){
-message("productMessage",result.error.message);
-return;
-}
+if(result.error)throw result.error;
 
-message("productMessage","Food item saved successfully.",true);
+message("productMessage","Food item and prices saved successfully.",true);
 resetProductForm();
 await loadProducts();
+
+}catch(error){
+message("productMessage",error.message);
+}finally{
+saveButton.disabled=false;
+saveButton.textContent=id?"Update Food Item":"Save Food Item";
+}
 });
 
 async function deleteProduct(id){
@@ -733,27 +985,19 @@ return;
 let dealId=id;
 
 if(id){
-
-const {error}=await db.from("deals")
-.update(row).eq("id",id);
-
+const {error}=await db.from("deals").update(row).eq("id",id);
 if(error){
 message("dealMessage",error.message);
 return;
 }
 
-const del=await db.from("deal_items")
-.delete().eq("deal_id",id);
-
+const del=await db.from("deal_items").delete().eq("deal_id",id);
 if(del.error){
 message("dealMessage",del.error.message);
 return;
 }
-
 }else{
-
-const {data,error}=await db.from("deals")
-.insert(row).select("id").single();
+const {data,error}=await db.from("deals").insert(row).select("id").single();
 
 if(error){
 message("dealMessage",error.message);
@@ -764,7 +1008,6 @@ dealId=data.id;
 }
 
 const rows=items.map(x=>({...x,deal_id:dealId}));
-
 const {error}=await db.from("deal_items").insert(rows);
 
 if(error){
@@ -780,16 +1023,14 @@ await loadDeals();
 async function deleteDeal(id){
 if(!confirm("Ye deal delete karni hai?"))return;
 
-const del=await db.from("deal_items")
-.delete().eq("deal_id",id);
+const del=await db.from("deal_items").delete().eq("deal_id",id);
 
 if(del.error){
 alert("Deal items delete nahi huay: "+del.error.message);
 return;
 }
 
-const {error}=await db.from("deals")
-.delete().eq("id",id);
+const {error}=await db.from("deals").delete().eq("id",id);
 
 if(error){
 alert("Deal delete nahi hui: "+error.message);
@@ -807,10 +1048,15 @@ showLogin();
 }
 
 async function checkSession(){
-const {data}=await db.auth.getSession();
+const {data,error}=await db.auth.getSession();
+
+if(error){
+showLogin();
+return;
+}
 
 if(data.session){
-if(data.session.user.email!==ADMIN_EMAIL){
+if(data.session.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
 await db.auth.signOut();
 showLogin();
 message("loginMessage","This account is not authorized as admin.");
@@ -819,12 +1065,12 @@ return;
 
 showDashboard();
 await refreshAll();
-
 }else{
 showLogin();
 }
 }
 
+setPricingMode("single");
 checkSession();
 </script>
 </body>
