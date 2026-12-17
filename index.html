@@ -353,8 +353,35 @@ footer span { color: #ff5965; }
   WhatsApp
 </a>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://hedyvinvceyxvodinxna.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_JxQoH9iQ0sEhGlBJRnsBnA_C9piV2Ei";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 let cart = [];
+
+async function testConnection() {
+  const { data, error } = await supabaseClient
+    .from("settings")
+    .select("*")
+    .limit(1);
+
+  if (error) {
+    console.error("Supabase connection error:", error.message);
+    alert("Database connection error: " + error.message);
+    return;
+  }
+
+  console.log("Prince Tikka Karahi database connected!");
+  alert("Database successfully connected!");
+}
 
 function showCart() {
   if (cart.length === 0) {
@@ -364,6 +391,8 @@ function showCart() {
 
   alert("Cart mein " + cart.length + " items hain.");
 }
+
+testConnection();
 </script>
 
 </body>
