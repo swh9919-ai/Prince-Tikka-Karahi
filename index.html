@@ -128,7 +128,7 @@ section { padding: 60px 7%; }
 }
 .categories {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 .category {
@@ -138,11 +138,21 @@ section { padding: 60px 7%; }
   border-radius: 13px;
   box-shadow: 0 3px 15px #0000000b;
   border-bottom: 4px solid var(--red);
+  min-width: 0;
 }
 .category .emoji { font-size: 35px; }
 .category h3 {
   color: var(--blue);
   margin-top: 12px;
+  font-size: 17px;
+}
+.category-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--blue);
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
 }
 .menu-area { background: white; }
 .empty-menu {
@@ -214,12 +224,17 @@ footer span { color: #ff5965; }
 }
 @media(max-width:750px) {
   header { flex-wrap: wrap; }
-  nav { order: 3; width: 100%; justify-content: center; gap: 15px; }
+  nav { order: 3; width: 100%; justify-content: center; gap: 15px; flex-wrap: wrap; }
   nav a { font-size: 12px; }
-  .categories { grid-template-columns: repeat(2, 1fr); }
+  .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .info-grid { grid-template-columns: 1fr; }
   .hero { min-height: 390px; padding: 55px 7%; }
   section { padding: 45px 6%; }
+}
+@media(max-width:380px) {
+  .logo { font-size: 17px; }
+  .cart-button { padding: 9px 11px; }
+  .arabic { font-size: 21px; }
 }
 </style>
 </head>
@@ -256,13 +271,13 @@ footer span { color: #ff5965; }
   </div>
 </section>
 
-<div class="categories" id="categoriesList">
-  <p>Loading categories...</p>
-</div>
-    <div class="category">
-      <div class="emoji">🥤</div>
-      <h3>Drinks & More</h3>
-    </div>
+<section id="categories">
+  <div class="section-heading">
+    <h2>Our Categories</h2>
+    <p>Apni pasand ka zaiqa select karein</p>
+  </div>
+  <div class="categories" id="categoriesList">
+    <p class="category-message">Loading categories...</p>
   </div>
 </section>
 
@@ -321,7 +336,7 @@ footer span { color: #ff5965; }
 <section class="order-section">
   <h2>Hungry? Let's Order!</h2>
   <p>Apna order WhatsApp par bhejne ke liye hum se rabta karein.</p>
-  <a class="main-button" href="https://wa.me/923008186890" target="_blank">Order on WhatsApp</a>
+  <a class="main-button" href="https://wa.me/923008186890" target="_blank" rel="noopener">Order on WhatsApp</a>
   <a class="main-button" href="tel:03008186890">Call Restaurant</a>
 </section>
 </main>
@@ -334,15 +349,13 @@ footer span { color: #ff5965; }
   <p>© 2026 Prince Tikka Karahi. All Rights Reserved.</p>
 </footer>
 
-<a class="floating-whatsapp" href="https://wa.me/923008186890" target="_blank">
+<a class="floating-whatsapp" href="https://wa.me/923008186890" target="_blank" rel="noopener">
   WhatsApp
 </a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL = "https://hedyvinvceyxvodinxna.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_JxQoH9iQ0sEhGlBJRnsBnA_C9piV2Ei";
 
 const supabaseClient = window.supabase.createClient(
@@ -352,58 +365,77 @@ const supabaseClient = window.supabase.createClient(
 
 let cart = [];
 
-async function testConnection() {
-  const { data, error } = await supabaseClient
-    .from("settings")
-    .select("*")
-    .limit(1);
-
-  if (error) {
-    console.error("Supabase connection error:", error.message);
-    alert("Database connection error: " + error.message);
-    return;
-  }
-
-  console.log("Prince Tikka Karahi database connected!");
-  alert("Database successfully connected!");
-}
-
 function showCart() {
   if (cart.length === 0) {
     alert("Aapka cart abhi empty hai. Food menu jald available hoga.");
     return;
   }
-
   alert("Cart mein " + cart.length + " items hain.");
 }
 
-testConnection();
+function getCategoryEmoji(name) {
+  const categoryName = name.toLowerCase();
+
+  if (categoryName.includes("karahi")) return "🍲";
+  if (categoryName.includes("tikka") || categoryName.includes("bbq")) return "🍗";
+  if (categoryName.includes("fast")) return "🍟";
+  if (categoryName.includes("drink")) return "🥤";
+
+  return "🍽️";
+}
+
 async function loadCategories() {
   const container = document.getElementById("categoriesList");
 
   const { data, error } = await supabaseClient
     .from("categories")
-    .select("*")
+    .select("id, name")
     .eq("active", true)
-    .order("id");
+    .order("id", { ascending: true });
 
   if (error) {
-    container.innerHTML = "<p>Categories load nahi ho sakin.</p>";
-    console.error(error.message);
+    console.error("Categories load error:", error.message);
+    container.innerHTML =
+      '<p class="category-message">Categories abhi load nahi ho sakin. Thori dair baad refresh karein.</p>';
     return;
   }
 
   if (!data || data.length === 0) {
-    container.innerHTML = "<p>Abhi koi category available nahi.</p>";
+    container.innerHTML =
+      '<p class="category-message">Abhi koi category available nahi.</p>';
     return;
   }
 
-  container.innerHTML = data.map(category => `
+  // Prevent duplicate category names from appearing on the website.
+  const uniqueCategories = [];
+  const seenNames = new Set();
+
+  data.forEach(category => {
+    const cleanName = category.name.trim();
+    const key = cleanName.toLowerCase();
+
+    if (cleanName && !seenNames.has(key)) {
+      seenNames.add(key);
+      uniqueCategories.push({ ...category, name: cleanName });
+    }
+  });
+
+  container.innerHTML = uniqueCategories.map(category => `
     <div class="category">
-      <div class="emoji">🍽️</div>
-      <h3>${category.name}</h3>
+      <div class="emoji">${getCategoryEmoji(category.name)}</div>
+      <h3>${escapeHTML(category.name)}</h3>
     </div>
   `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 }
 
 loadCategories();
