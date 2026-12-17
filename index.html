@@ -4,243 +4,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prince Tikka Karahi | Online Food Delivery</title>
-<meta name="description" content="Prince Tikka Karahi, Kotla Arab Ali Khan. Delicious Karahi, Tikka, BBQ and food delivery. Order on WhatsApp.">
-
+<meta name="description" content="Prince Tikka Karahi, Kotla Arab Ali Khan. Delicious Karahi, Tikka, BBQ and food delivery. Order online or on WhatsApp.">
 <style>
-:root {
-  --blue: #071f50;
-  --blue2: #103b83;
-  --red: #d92332;
-  --white: #ffffff;
-  --light: #f4f6fb;
-  --dark: #172033;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: var(--dark);
-}
-.top-verse {
-  background: var(--blue);
-  color: white;
-  text-align: center;
-  padding: 17px 12px;
-}
-.arabic {
-  font-size: 25px;
-  line-height: 1.9;
-  direction: rtl;
-}
-.translation {
-  font-size: 14px;
-  margin-top: 5px;
-}
-header {
-  background: white;
-  padding: 14px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  box-shadow: 0 2px 12px #00000012;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  color: var(--blue);
-}
-.logo span { color: var(--red); }
-nav {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-nav a {
-  text-decoration: none;
-  color: var(--blue);
-  font-weight: bold;
-  font-size: 14px;
-}
-.cart-button {
-  background: var(--red);
-  color: white;
-  border: 0;
-  padding: 11px 16px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.hero {
-  min-height: 440px;
-  padding: 75px 7%;
-  display: flex;
-  align-items: center;
-  background: linear-gradient(115deg, #061a42ee, #0b3675dd);
-  color: white;
-}
-.hero-content { max-width: 650px; }
-.tag {
-  display: inline-block;
-  background: var(--red);
-  padding: 8px 14px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: bold;
-}
-.hero h1 {
-  font-size: clamp(35px, 6vw, 58px);
-  margin: 20px 0;
-  line-height: 1.15;
-}
-.hero h1 span { color: #ff5965; }
-.hero p {
-  line-height: 1.8;
-  font-size: 17px;
-  color: #e2eaff;
-}
-.main-button {
-  display: inline-block;
-  background: var(--red);
-  color: white;
-  padding: 14px 23px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 24px;
-}
-section { padding: 60px 7%; }
-.section-heading {
-  text-align: center;
-  margin-bottom: 30px;
-}
-.section-heading h2 {
-  color: var(--blue);
-  font-size: 30px;
-}
-.section-heading p {
-  color: #687386;
-  margin-top: 9px;
-}
-.categories {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.category {
-  background: white;
-  padding: 25px 12px;
-  text-align: center;
-  border-radius: 13px;
-  box-shadow: 0 3px 15px #0000000b;
-  border-bottom: 4px solid var(--red);
-  min-width: 0;
-}
-.category .emoji { font-size: 35px; }
-.category h3 {
-  color: var(--blue);
-  margin-top: 12px;
-  font-size: 17px;
-}
-.category-message {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--blue);
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-}
-.menu-area { background: white; }
-.empty-menu {
-  text-align: center;
-  background: var(--light);
-  padding: 35px 20px;
-  border-radius: 12px;
-  line-height: 1.8;
-}
-.empty-menu h3 { color: var(--blue); }
-.deal-card {
-  max-width: 650px;
-  margin: auto;
-  background: white;
-  border-radius: 14px;
-  padding: 30px;
-  text-align: center;
-  border: 1px dashed var(--red);
-}
-.deal-card h3 { color: var(--red); margin-bottom: 10px; }
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-.info-card {
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
-  text-align: center;
-}
-.info-card h3 {
-  color: var(--blue);
-  margin: 12px 0;
-}
-.info-card p { line-height: 1.7; color: #596477; }
-.order-section {
-  background: var(--blue);
-  color: white;
-  text-align: center;
-}
-.order-section h2 { font-size: 30px; }
-.order-section p {
-  margin-top: 12px;
-  line-height: 1.8;
-  color: #e0e8f8;
-}
-.order-section .main-button { margin: 20px 6px 0; }
-footer {
-  background: #06152f;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-  line-height: 1.9;
-}
-footer span { color: #ff5965; }
-.floating-whatsapp {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  background: #20b85a;
-  color: white;
-  padding: 14px 18px;
-  border-radius: 40px;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 4px 15px #0003;
-  z-index: 20;
-}
-@media(max-width:750px) {
-  header { flex-wrap: wrap; }
-  nav { order: 3; width: 100%; justify-content: center; gap: 15px; flex-wrap: wrap; }
-  nav a { font-size: 12px; }
-  .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .info-grid { grid-template-columns: 1fr; }
-  .hero { min-height: 390px; padding: 55px 7%; }
-  section { padding: 45px 6%; }
-}
-@media(max-width:380px) {
-  .logo { font-size: 17px; }
-  .cart-button { padding: 9px 11px; }
-  .arabic { font-size: 21px; }
-}
+:root{--blue:#071f50;--blue2:#103b83;--red:#d92332;--white:#fff;--light:#f4f6fb;--dark:#172033;--muted:#687386}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--dark)}
+button,input,textarea,select{font:inherit}
+.top-verse{background:var(--blue);color:#fff;text-align:center;padding:15px 12px}
+.arabic{font-size:25px;line-height:1.9;direction:rtl}
+.translation{font-size:14px;margin-top:5px}
+header{background:#fff;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 2px 12px #00000012;position:sticky;top:0;z-index:10}
+.logo{font-size:21px;font-weight:900;color:var(--blue)}
+.logo span,footer span{color:var(--red)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--blue);font-weight:bold;font-size:14px}
+.cart-button,.primary-btn{background:var(--red);color:#fff;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{min-height:420px;padding:70px 7%;display:flex;align-items:center;background:linear-gradient(115deg,#061a42ee,#0b3675dd);color:#fff}
+.hero-content{max-width:650px}
+.tag{display:inline-block;background:var(--red);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:bold}
+.hero h1{font-size:clamp(35px,6vw,58px);margin:20px 0;line-height:1.15}
+.hero h1 span{color:#ff5965}
+.hero p{line-height:1.8;font-size:17px;color:#e2eaff}
+.main-button{display:inline-block;background:var(--red);color:#fff;padding:14px 23px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:24px}
+section{padding:55px 7%}
+.section-heading{text-align:center;margin-bottom:28px}
+.section-heading h2{color:var(--blue);font-size:30px}
+.section-heading p{color:var(--muted);margin-top:9px}
+.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.category{background:#fff;padding:22px 12px;text-align:center;border:2px solid transparent;border-radius:13px;box-shadow:0 3px 15px #0000000b;border-bottom:4px solid var(--red);cursor:pointer;transition:.18s;min-width:0}
+.category:hover,.category.active{border-color:var(--blue2);transform:translateY(-2px);background:#fafdff}
+.category .emoji{font-size:34px}
+.category h3{color:var(--blue);margin-top:10px;font-size:16px}
+.category-message{grid-column:1/-1;text-align:center;color:var(--blue);background:#fff;padding:22px;border-radius:12px}
+.menu-area{background:#fff}
+.menu-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.menu-toolbar h3{color:var(--blue)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product-card,.deal-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 16px #00000010;border:1px solid #e9edf5}
+.product-card img,.deal-card img{width:100%;height:185px;object-fit:cover;background:#e9edf5;display:block}
+.product-body{padding:16px}
+.product-body h3{color:var(--blue);font-size:18px;margin-bottom:7px}
+.product-body p{color:#647084;line-height:1.55;font-size:14px;min-height:42px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.price{font-weight:900;color:var(--red);font-size:18px}
+.add-btn{border:0;background:var(--blue);color:#fff;padding:10px 13px;border-radius:7px;font-weight:bold;cursor:pointer}
+.add-btn:disabled{background:#9aa3b2;cursor:not-allowed}
+.stock-note{font-size:12px;color:#647084;margin-top:8px}
+.empty-menu,.empty-state{grid-column:1/-1;text-align:center;background:var(--light);padding:30px 18px;border-radius:12px;line-height:1.8}
+.empty-menu h3,.empty-state h3{color:var(--blue);margin-bottom:7px}
+.deals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.deal-card{padding-bottom:16px}
+.deal-card .product-body{padding:16px}
+.deal-items{font-size:13px;color:#647084;line-height:1.6;margin-top:8px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.info-card{background:#fff;padding:24px;border-radius:12px;text-align:center}
+.info-card h3{color:var(--blue);margin:12px 0}
+.info-card p{line-height:1.7;color:#596477}
+.order-section{background:var(--blue);color:#fff;text-align:center}
+.order-section h2{font-size:30px}
+.order-section p{margin-top:12px;line-height:1.8;color:#e0e8f8}
+.order-section .main-button{margin:20px 6px 0}
+footer{background:#06152f;color:#fff;text-align:center;padding:28px 15px;line-height:1.9}
+.floating-whatsapp{position:fixed;right:18px;bottom:18px;background:#20b85a;color:#fff;padding:14px 18px;border-radius:40px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px #0003;z-index:20}
+.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.modal-head h2{color:var(--blue)}
+.close-btn{border:0;background:#edf0f6;border-radius:8px;padding:8px 12px;cursor:pointer}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #e8ebf2}
+.cart-line strong{color:var(--blue)}
+.qty-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
+.qty-controls button{border:0;background:#e9edf5;border-radius:6px;padding:5px 10px;cursor:pointer}
+.remove-btn{color:var(--red);background:none!important}
+.total-line{display:flex;justify-content:space-between;padding:8px 0}
+.grand-total{font-size:20px;font-weight:900;color:var(--red);border-top:1px solid #ddd;margin-top:8px;padding-top:12px}
+.checkout-form{display:grid;gap:12px;margin-top:18px}
+.checkout-form label{font-size:14px;font-weight:bold;color:var(--blue)}
+.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:8px;margin-top:6px;background:#fff}
+.checkout-form textarea{min-height:75px;resize:vertical}
+.form-help{font-size:12px;color:#687386;line-height:1.5}
+.notice{padding:12px;border-radius:8px;background:#fff5e5;color:#704900;font-size:13px;line-height:1.5}
+.hidden{display:none!important}
+@media(max-width:850px){.menu-grid,.deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:12px}nav a{font-size:12px}.hero{min-height:370px;padding:50px 7%}section{padding:42px 6%}.menu-grid,.deals-grid,.info-grid{grid-template-columns:1fr}.product-card img,.deal-card img{height:200px}.arabic{font-size:21px}}
+@media(max-width:380px){.logo{font-size:17px}.cart-button{padding:9px 11px}}
 </style>
 </head>
-
 <body>
-
 <div class="top-verse">
   <div class="arabic">فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ</div>
   <div class="translation">پس تم اپنے رب کی کون کون سی نعمتوں کو جھٹلاؤ گے؟</div>
@@ -249,13 +101,9 @@ footer span { color: #ff5965; }
 <header>
   <div class="logo">PRINCE <span>TIKKA KARAHI</span></div>
   <nav>
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#menu">Menu</a>
-    <a href="#deals">Deals</a>
-    <a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#categories">Categories</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#contact">Contact</a>
   </nav>
-  <button class="cart-button" onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  <button class="cart-button" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
 
 <main>
@@ -263,183 +111,370 @@ footer span { color: #ff5965; }
   <div class="hero-content">
     <span class="tag">WELCOME TO PRINCE TIKKA KARAHI</span>
     <h1>Delicious Taste.<br><span>Royal Experience.</span></h1>
-    <p>
-      Mazaydaar Karahi, Tikka aur BBQ ka lajawab zaiqa.
-      Apna pasandeeda khana order karein aur ghar par enjoy karein.
-    </p>
+    <p>Mazaydaar Karahi, Tikka aur BBQ ka lajawab zaiqa. Apna pasandeeda khana order karein aur ghar par enjoy karein.</p>
     <a class="main-button" href="#menu">Explore Our Menu</a>
   </div>
 </section>
 
 <section id="categories">
-  <div class="section-heading">
-    <h2>Our Categories</h2>
-    <p>Apni pasand ka zaiqa select karein</p>
-  </div>
-  <div class="categories" id="categoriesList">
-    <p class="category-message">Loading categories...</p>
-  </div>
+  <div class="section-heading"><h2>Our Categories</h2><p>Apni pasand ka zaiqa select karein</p></div>
+  <div class="categories" id="categoriesList"><p class="category-message">Loading categories...</p></div>
 </section>
 
 <section class="menu-area" id="menu">
-  <div class="section-heading">
-    <h2>Our Food Menu</h2>
-    <p>Fresh food, delicious taste</p>
+  <div class="section-heading"><h2>Our Food Menu</h2><p>Fresh food, delicious taste</p></div>
+  <div class="menu-toolbar">
+    <h3 id="menuTitle">All Available Food</h3>
+    <button class="add-btn" onclick="showAllProducts()">Show All Food</button>
   </div>
-  <div class="empty-menu">
-    <h3>🍽️ Food Menu Coming Soon</h3>
-    <p>
-      Hamara complete food menu jald yahan available hoga.
-      Restaurant ka menu Admin Portal se manage kiya jayega.
-    </p>
-  </div>
+  <div class="menu-grid" id="productsList"><div class="empty-menu"><h3>Loading menu...</h3></div></div>
 </section>
 
 <section id="deals">
-  <div class="section-heading">
-    <h2>Special Deals</h2>
-    <p>Family aur friends ke liye special combinations</p>
-  </div>
-  <div class="deal-card">
-    <h3>🎉 Special Deals Coming Soon</h3>
-    <p>
-      Hamari special family deals aur combo offers jald yahan
-      show honge. Deals mein multiple food items shamil ho sakte hain.
-    </p>
-  </div>
+  <div class="section-heading"><h2>Special Deals</h2><p>Family aur friends ke liye special combinations</p></div>
+  <div class="deals-grid" id="dealsList"><div class="empty-state">Loading deals...</div></div>
 </section>
 
 <section id="contact">
-  <div class="section-heading">
-    <h2>Restaurant Information</h2>
-    <p>Hum se rabta karein ya restaurant visit karein</p>
-  </div>
+  <div class="section-heading"><h2>Restaurant Information</h2><p>Hum se rabta karein ya restaurant visit karein</p></div>
   <div class="info-grid">
-    <div class="info-card">
-      <div class="emoji">📍</div>
-      <h3>Our Location</h3>
-      <p>Shareef Plaza, Opposite Kotla Larri Adda,<br>Kotla Arab Ali Khan, District Gujrat, Pakistan</p>
-    </div>
-    <div class="info-card">
-      <div class="emoji">📞</div>
-      <h3>Call / WhatsApp</h3>
-      <p>0300 8186890</p>
-    </div>
-    <div class="info-card">
-      <div class="emoji">🕒</div>
-      <h3>Opening Hours</h3>
-      <p>Open 24 Hours</p>
-    </div>
+    <div class="info-card"><div class="emoji">📍</div><h3>Our Location</h3><p>Shareef Plaza, Opposite Kotla Larri Adda,<br>Kotla Arab Ali Khan, District Gujrat, Pakistan</p></div>
+    <div class="info-card"><div class="emoji">📞</div><h3>Call / WhatsApp</h3><p>0300 8186890</p></div>
+    <div class="info-card"><div class="emoji">🕒</div><h3>Opening Hours</h3><p>Open 24 Hours</p></div>
   </div>
 </section>
 
 <section class="order-section">
-  <h2>Hungry? Let's Order!</h2>
-  <p>Apna order WhatsApp par bhejne ke liye hum se rabta karein.</p>
+  <h2>Hungry? Let's Order!</h2><p>Online order karein ya WhatsApp par hum se rabta karein.</p>
   <a class="main-button" href="https://wa.me/923008186890" target="_blank" rel="noopener">Order on WhatsApp</a>
   <a class="main-button" href="tel:03008186890">Call Restaurant</a>
 </section>
 </main>
 
 <footer>
-  <h2>PRINCE <span>TIKKA KARAHI</span></h2>
-  <p>Delicious Food | Royal Taste</p>
-  <p>Kotla Arab Ali Khan, District Gujrat, Pakistan</p>
-  <p>Phone: 0300 8186890</p>
+  <h2>PRINCE <span>TIKKA KARAHI</span></h2><p>Delicious Food | Royal Taste</p>
+  <p>Kotla Arab Ali Khan, District Gujrat, Pakistan</p><p>Phone: 0300 8186890</p>
   <p>© 2026 Prince Tikka Karahi. All Rights Reserved.</p>
 </footer>
+<a class="floating-whatsapp" href="https://wa.me/923008186890" target="_blank" rel="noopener">WhatsApp</a>
 
-<a class="floating-whatsapp" href="https://wa.me/923008186890" target="_blank" rel="noopener">
-  WhatsApp
-</a>
+<div class="modal-backdrop" id="cartModal" onclick="backdropClose(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
+    <div class="modal-head"><h2 id="cartHeading">Your Cart</h2><button class="close-btn" onclick="closeCart()">✕</button></div>
+    <div id="cartContents"></div>
+    <div id="checkoutArea" class="hidden">
+      <div class="total-line"><span>Subtotal</span><strong id="subtotalText">Rs. 0</strong></div>
+      <div class="total-line"><span>Delivery charges</span><strong id="deliveryText">Rs. 0</strong></div>
+      <div class="total-line grand-total"><span>Total</span><strong id="grandTotalText">Rs. 0</strong></div>
+      <form class="checkout-form" id="checkoutForm">
+        <label>Customer name<input id="customerName" required maxlength="100" placeholder="Apna naam"></label>
+        <label>Phone number<input id="customerPhone" required type="tel" maxlength="30" placeholder="03XX XXXXXXX"></label>
+        <label>Delivery address<textarea id="customerAddress" required maxlength="500" placeholder="Mukammal address"></textarea></label>
+        <label>Payment method
+          <select id="paymentMethod" required>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="JazzCash">JazzCash (manual verification)</option>
+          </select>
+        </label>
+        <div id="jazzcashHelp" class="notice hidden">JazzCash payment abhi automatic verify nahi hoti. Payment karne ke baad transaction ID / receipt reference neeche likhein. Restaurant staff manually verify karega. Payment verify hone tak order pending rahega.</div>
+        <label id="receiptLabel" class="hidden">JazzCash transaction ID / receipt reference<input id="receiptInput" maxlength="250" placeholder="Transaction ID ya receipt reference"></label>
+        <p class="form-help">Order submit karne par restaurant ko aapki details aur items mil jayenge. Restaurant aapka order confirm karega.</p>
+        <button class="primary-btn" id="placeOrderBtn" type="submit">Place Order</button>
+        <p id="orderMessage" class="form-help" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+"use strict";
+
+// Public/publishable key is intended for browser use. Never put a service_role key here.
 const SUPABASE_URL = "https://hedyvinvceyxvodinxna.supabase.co";
 const SUPABASE_KEY = "sb_publishable_JxQoH9iQ0sEhGlBJRnsBnA_C9piV2Ei";
+const DELIVERY_CHARGE = 0; // Change this amount when the restaurant sets its delivery fee.
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let categories = [];
+let products = [];
+let deals = [];
+let dealContents = {};
 let cart = [];
+let selectedCategoryId = null;
 
-function showCart() {
-  if (cart.length === 0) {
-    alert("Aapka cart abhi empty hai. Food menu jald available hoga.");
-    return;
-  }
-  alert("Cart mein " + cart.length + " items hain.");
-}
+const money = amount => "Rs. " + Number(amount || 0).toLocaleString("en-PK");
+const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[ch]));
 
-function getCategoryEmoji(name) {
-  const categoryName = name.toLowerCase();
-
-  if (categoryName.includes("karahi")) return "🍲";
-  if (categoryName.includes("tikka") || categoryName.includes("bbq")) return "🍗";
-  if (categoryName.includes("fast")) return "🍟";
-  if (categoryName.includes("drink")) return "🥤";
-
+function categoryEmoji(name) {
+  const n = String(name || "").toLowerCase();
+  if (n.includes("karahi")) return "🍲";
+  if (n.includes("tikka") || n.includes("bbq")) return "🍗";
+  if (n.includes("fast")) return "🍟";
+  if (n.includes("drink")) return "🥤";
   return "🍽️";
 }
 
+function showMessage(container, message) {
+  container.innerHTML = '<div class="empty-state">' + safe(message) + '</div>';
+}
+
 async function loadCategories() {
-  const container = document.getElementById("categoriesList");
-
-  const { data, error } = await supabaseClient
-    .from("categories")
-    .select("id, name")
-    .eq("active", true)
-    .order("id", { ascending: true });
-
+  const box = document.getElementById("categoriesList");
+  const {data,error} = await supabaseClient.from("categories")
+    .select("id,name,active").eq("active",true).order("id",{ascending:true});
   if (error) {
-    console.error("Categories load error:", error.message);
-    container.innerHTML =
-      '<p class="category-message">Categories abhi load nahi ho sakin. Thori dair baad refresh karein.</p>';
+    console.error("Categories:",error);
+    box.innerHTML = '<p class="category-message">Categories load nahi ho sakin. Supabase policies check karein.</p>';
     return;
   }
-
-  if (!data || data.length === 0) {
-    container.innerHTML =
-      '<p class="category-message">Abhi koi category available nahi.</p>';
+  categories = data || [];
+  if (!categories.length) {
+    box.innerHTML = '<p class="category-message">Abhi koi active category available nahi.</p>';
     return;
   }
+  box.innerHTML = categories.map(c => `
+    <button type="button" class="category" data-category-id="${safe(c.id)}" onclick="selectCategory('${safe(c.id)}')">
+      <div class="emoji">${categoryEmoji(c.name)}</div><h3>${safe(c.name)}</h3>
+    </button>`).join("");
+}
 
-  // Prevent duplicate category names from appearing on the website.
-  const uniqueCategories = [];
-  const seenNames = new Set();
-
-  data.forEach(category => {
-    const cleanName = category.name.trim();
-    const key = cleanName.toLowerCase();
-
-    if (cleanName && !seenNames.has(key)) {
-      seenNames.add(key);
-      uniqueCategories.push({ ...category, name: cleanName });
-    }
+function selectCategory(id) {
+  selectedCategoryId = String(id);
+  document.querySelectorAll(".category").forEach(el => {
+    el.classList.toggle("active", el.dataset.categoryId === selectedCategoryId);
   });
-
-  container.innerHTML = uniqueCategories.map(category => `
-    <div class="category">
-      <div class="emoji">${getCategoryEmoji(category.name)}</div>
-      <h3>${escapeHTML(category.name)}</h3>
-    </div>
-  `).join("");
+  const category = categories.find(c => String(c.id) === selectedCategoryId);
+  document.getElementById("menuTitle").textContent = category ? category.name : "Selected Category";
+  renderProducts();
+  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
+function showAllProducts() {
+  selectedCategoryId = null;
+  document.querySelectorAll(".category").forEach(el => el.classList.remove("active"));
+  document.getElementById("menuTitle").textContent = "All Available Food";
+  renderProducts();
 }
 
-loadCategories();
+async function loadProducts() {
+  const box = document.getElementById("productsList");
+  const {data,error} = await supabaseClient.from("products")
+    .select("id,name,description,category_id,price,image_url,stock,available")
+    .eq("available",true).order("name",{ascending:true});
+  if (error) {
+    console.error("Products:",error);
+    showMessage(box,"Food menu load nahi ho saka. Products table ki public read policy check karein.");
+    return;
+  }
+  products = (data || []).filter(p => Number(p.stock ?? 0) > 0);
+  renderProducts();
+}
+
+function renderProducts() {
+  const box = document.getElementById("productsList");
+  const visible = selectedCategoryId === null ? products :
+    products.filter(p => String(p.category_id) === selectedCategoryId);
+  if (!visible.length) {
+    showMessage(box, selectedCategoryId === null ?
+      "Abhi menu mein available food nahi hai." :
+      "Is category mein abhi koi available product nahi hai.");
+    return;
+  }
+  box.innerHTML = visible.map(p => {
+    const image = p.image_url ? safe(p.image_url) : "";
+    return `<article class="product-card">
+      ${image ? `<img src="${image}" alt="${safe(p.name)}" loading="lazy" onerror="this.style.display='none'">` : ""}
+      <div class="product-body">
+        <h3>${safe(p.name)}</h3><p>${safe(p.description || "Fresh and delicious.")}</p>
+        <div class="product-bottom"><span class="price">${money(p.price)}</span>
+          <button class="add-btn" onclick="addProduct('${safe(p.id)}')">Add to Cart</button></div>
+        <div class="stock-note">Available stock: ${safe(p.stock)}</div>
+      </div></article>`;
+  }).join("");
+}
+
+async function loadDeals() {
+  const box = document.getElementById("dealsList");
+  const {data,error} = await supabaseClient.from("deals")
+    .select("id,name,description,price,image_url,active").eq("active",true).order("id",{ascending:true});
+  if (error) {
+    console.error("Deals:",error);
+    showMessage(box,"Deals abhi load nahi ho sakin.");
+    return;
+  }
+  deals = data || [];
+  if (!deals.length) {
+    showMessage(box,"Abhi koi active deal available nahi.");
+    return;
+  }
+  const {data:links,error:linkError} = await supabaseClient.from("deal_items")
+    .select("id,deal_id,product_id,quantity");
+  if (linkError) console.warn("Deal items:",linkError.message);
+  const productIds = [...new Set((links || []).map(x => x.product_id))];
+  let dealProducts = [];
+  if (productIds.length) {
+    const result = await supabaseClient.from("products").select("id,name").in("id",productIds);
+    if (!result.error) dealProducts = result.data || [];
+  }
+  dealContents = {};
+  (links || []).forEach(link => {
+    const prod = dealProducts.find(p => String(p.id) === String(link.product_id));
+    if (!dealContents[String(link.deal_id)]) dealContents[String(link.deal_id)] = [];
+    if (prod) dealContents[String(link.deal_id)].push(`${prod.name} × ${link.quantity}`);
+  });
+  box.innerHTML = deals.map(d => `
+    <article class="deal-card">
+      ${d.image_url ? `<img src="${safe(d.image_url)}" alt="${safe(d.name)}" loading="lazy" onerror="this.style.display='none'">` : ""}
+      <div class="product-body"><h3>${safe(d.name)}</h3>
+        <p>${safe(d.description || "Special restaurant deal.")}</p>
+        <div class="deal-items">${(dealContents[String(d.id)] || []).map(safe).join("<br>") || "Combo details available at restaurant."}</div>
+        <div class="product-bottom"><span class="price">${money(d.price)}</span>
+        <button class="add-btn" onclick="addDeal('${safe(d.id)}')">Add Deal</button></div>
+      </div>
+    </article>`).join("");
+}
+
+function addProduct(id) {
+  const product = products.find(p => String(p.id) === String(id));
+  if (!product) return;
+  const existing = cart.find(x => x.type === "product" && String(x.id) === String(id));
+  if (existing) {
+    if (existing.quantity >= Number(product.stock)) {
+      alert("Is product ka available stock itna hi hai.");
+      return;
+    }
+    existing.quantity++;
+  } else {
+    cart.push({type:"product",id:product.id,name:product.name,price:Number(product.price),quantity:1,stock:Number(product.stock)});
+  }
+  updateCartCount();
+}
+
+function addDeal(id) {
+  const deal = deals.find(d => String(d.id) === String(id));
+  if (!deal) return;
+  const existing = cart.find(x => x.type === "deal" && String(x.id) === String(id));
+  if (existing) existing.quantity++;
+  else cart.push({type:"deal",id:deal.id,name:deal.name,price:Number(deal.price),quantity:1});
+  updateCartCount();
+}
+
+function updateCartCount() {
+  document.getElementById("cartCount").textContent = cart.reduce((sum,item) => sum + item.quantity,0);
+}
+
+function cartSubtotal() {
+  return cart.reduce((sum,item) => sum + item.price * item.quantity,0);
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById("cartModal").classList.add("open");
+}
+function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
+function backdropClose(event) { if (event.target.id === "cartModal") closeCart(); }
+
+function changeQuantity(type,id,delta) {
+  const item = cart.find(x => x.type === type && String(x.id) === String(id));
+  if (!item) return;
+  const next = item.quantity + delta;
+  if (next <= 0) cart = cart.filter(x => !(x.type === type && String(x.id) === String(id)));
+  else if (type === "product" && next > item.stock) alert("Is product ka available stock itna hi hai.");
+  else item.quantity = next;
+  updateCartCount();
+  renderCart();
+}
+
+function renderCart() {
+  const box = document.getElementById("cartContents");
+  const checkout = document.getElementById("checkoutArea");
+  if (!cart.length) {
+    box.innerHTML = '<div class="empty-state"><h3>Aapka cart empty hai</h3><p>Menu se apni pasand ka khana add karein.</p></div>';
+    checkout.classList.add("hidden");
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="cart-line"><div><strong>${safe(item.name)}</strong><div>${money(item.price)} each</div>
+      <div class="qty-controls">
+        <button onclick="changeQuantity('${item.type}','${safe(item.id)}',-1)">−</button>
+        <span>${item.quantity}</span>
+        <button onclick="changeQuantity('${item.type}','${safe(item.id)}',1)">+</button>
+        <button class="remove-btn" onclick="changeQuantity('${item.type}','${safe(item.id)}',-${item.quantity})">Remove</button>
+      </div></div><strong>${money(item.price * item.quantity)}</strong></div>`).join("");
+  checkout.classList.remove("hidden");
+  const subtotal = cartSubtotal();
+  document.getElementById("subtotalText").textContent = money(subtotal);
+  document.getElementById("deliveryText").textContent = money(DELIVERY_CHARGE);
+  document.getElementById("grandTotalText").textContent = money(subtotal + DELIVERY_CHARGE);
+}
+
+document.getElementById("paymentMethod").addEventListener("change",event => {
+  const jazz = event.target.value === "JazzCash";
+  document.getElementById("jazzcashHelp").classList.toggle("hidden",!jazz);
+  document.getElementById("receiptLabel").classList.toggle("hidden",!jazz);
+});
+
+document.getElementById("checkoutForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!cart.length) return;
+  const button = document.getElementById("placeOrderBtn");
+  const message = document.getElementById("orderMessage");
+  const paymentMethod = document.getElementById("paymentMethod").value;
+  const receipt = paymentMethod === "JazzCash" ? document.getElementById("receiptInput").value.trim() : "";
+  if (paymentMethod === "JazzCash" && !receipt) {
+    message.textContent = "JazzCash transaction ID / receipt reference likhein.";
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.textContent = "";
+  const subtotal = cartSubtotal();
+  const orderItems = cart.map(item => ({
+    type:item.type,
+    id:item.id,
+    name:item.name,
+    price:item.price,
+    quantity:item.quantity
+  }));
+  const order = {
+    customer_name:document.getElementById("customerName").value.trim(),
+    phone:document.getElementById("customerPhone").value.trim(),
+    address:document.getElementById("customerAddress").value.trim(),
+    items:orderItems,
+    subtotal:subtotal,
+    delivery_charges:DELIVERY_CHARGE,
+    total:subtotal + DELIVERY_CHARGE,
+    payment_method:paymentMethod,
+    payment_status:"pending",
+    receipt:receipt || null,
+    status:"pending"
+  };
+  const {error} = await supabaseClient.from("orders").insert(order);
+  button.disabled = false;
+  button.textContent = "Place Order";
+  if (error) {
+    console.error("Order submit:",error);
+    message.textContent = "Order submit nahi hua: " + error.message + ". Supabase orders policy aur column names check karne honge.";
+    return;
+  }
+  message.textContent = "Shukriya! Aapka order submit ho gaya. Restaurant aapka order confirm karega.";
+  cart = [];
+  updateCartCount();
+  document.getElementById("checkoutForm").reset();
+  document.getElementById("jazzcashHelp").classList.add("hidden");
+  document.getElementById("receiptLabel").classList.add("hidden");
+  renderCart();
+  setTimeout(() => closeCart(),3500);
+});
+
+async function initWebsite() {
+  await loadCategories();
+  await Promise.all([loadProducts(),loadDeals()]);
+}
+initWebsite();
 </script>
-
 </body>
 </html>
